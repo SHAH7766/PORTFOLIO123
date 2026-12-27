@@ -1,42 +1,150 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import TickerBanner from "@/components/TickerBanner";
-import AboutSection from "@/components/AboutSection";
-import ServicesSection from "@/components/ServicesSection";
-import PortfolioSection from "@/components/PortfolioSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
+import Image from "next/image";
+import ContactForm from "@/components/ContactForm";
+import Nav from "@/components/Nav";
+import Ring from "@/components/Ring";
+import Work from "@/components/Work";
+import { education, experience, moreProjects, projects, services, site, skills, steps, whatsappLink } from "@/lib/data";
+
+const ringIds = projects.map((p) => p.id);
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#080A0A] text-[#F5F7F2] overflow-x-hidden selection:bg-[#C6FF4D] selection:text-[#080A0A]">
-      {/* FLOATING HEADER NAVIGATION */}
-      <Navbar />
+    <>
+      <Nav />
+      <main id="main">
+        <section className="overflow-clip pb-10 pt-10 md:pt-14">
+          <div className="wrap grid items-end gap-x-12 gap-y-6 lg:grid-cols-12">
+            <h1 className="text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.045em] lg:col-span-8">
+              I build websites that move businesses <span className="text-lime">forward.</span>
+            </h1>
+            <div className="lg:col-span-4">
+              <p className="max-w-md text-lg text-muted">
+                I am Shah Hussain, a freelance web developer in Lahore. I design and build fast, modern websites and web apps.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="#work" className="btn btn-lime">See my work</a>
+                <a href="#contact" className="btn btn-line">Start a project</a>
+              </div>
+            </div>
+          </div>
+          <div className="mt-8 md:mt-10"><Ring ids={ringIds} /></div>
+        </section>
 
-      {/* 00 / HERO EXPERIENCE */}
-      <Hero />
+        <section id="work" className="wrap py-20 md:py-28">
+          <h2 className="h2">All my work, in one place.</h2>
+          <p className="mt-5 max-w-2xl text-lg text-muted">
+            Websites, online shops, apps and AI tools. Those marked Concept are my own designs for a business, not commissioned work.
+          </p>
+          <Work />
 
-      {/* INFINITE MARQUEE TICKER */}
-      <TickerBanner />
+          <h3 className="mt-24 text-3xl font-semibold tracking-tight">More builds</h3>
+          <ul className="mt-6 grid border-t border-line md:grid-cols-2 md:gap-x-12">
+            {moreProjects.map((p) => (
+              <li key={p.title} className="border-b border-line py-5">
+                {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer" className="link inline-block py-1 text-lg font-medium">{p.title}</a> : <span className="text-lg font-medium">{p.title}</span>}
+                <p className="mt-1 text-muted">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      {/* 01 / ABOUT ME */}
-      <AboutSection />
+        <section id="services" className="bg-lime py-20 text-bg md:py-28">
+          <div className="wrap">
+            <h2 className="h2 max-w-3xl">Four ways I can help your business.</h2>
+            <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+              {services.map((s) => (
+                <div key={s.title} className="border-t-2 border-bg pt-5">
+                  <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">{s.title}</h3>
+                  <p className="mt-3 max-w-prose text-lg">{s.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      {/* 02 / SERVICES (WHAT I DO) */}
-      <ServicesSection />
+        <section className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
+          <h2 className="h2 lg:col-span-5">How a project runs.</h2>
+          <ol className="lg:col-span-7">
+            {steps.map((s, i) => (
+              <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-line py-6 first:pt-0">
+                <span className="font-display text-2xl text-lime">{i + 1}</span>
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-tight">{s.title}</h3>
+                  <p className="mt-1 text-lg text-muted">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      {/* 03 / SELECTED WORK / PORTFOLIO */}
-      <PortfolioSection />
+        <section id="about" className="wrap py-20 md:py-28">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <Image src="/portrait.jpg" alt="Shah Hussain at his desk, wearing glasses and a dark blazer" width={1000} height={914} sizes="(min-width: 1024px) 38vw, 92vw" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            </div>
+            <div className="lg:col-span-7">
+              <h2 className="h2 fill">Development is more than just writing code.</h2>
+              <div className="mt-7 max-w-prose space-y-4 text-lg text-muted">
+                <p>I work with businesses, startups and entrepreneurs to turn their ideas into professional websites.</p>
+                <p>Whether you need a site built from scratch or an old one made modern, I handle it from design to launch. I also build full web applications and AI tools.</p>
+              </div>
+              <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn btn-line mt-8">View my resume (PDF)</a>
+            </div>
+          </div>
 
-      {/* 04 / TESTIMONIALS */}
-      <TestimonialsSection />
+          <div className="mt-24 grid gap-16 lg:grid-cols-2">
+            <div>
+              <h3 className="text-3xl font-semibold tracking-tight">Experience</h3>
+              {experience.map((e) => (
+                <div key={e.company} className="mt-6 border-t border-line pt-5">
+                  <h4 className="text-xl font-medium">{e.role}, {e.company}</h4>
+                  <p className="mt-1 text-muted">{e.period}</p>
+                  <p className="mt-3 max-w-prose text-muted">{e.text}</p>
+                </div>
+              ))}
+            </div>
+            <div>
+              <h3 className="text-3xl font-semibold tracking-tight">Education and certificates</h3>
+              {education.map((e) => (
+                <div key={e.title} className="mt-6 flex justify-between gap-6 border-t border-line pt-5">
+                  <div><h4 className="text-xl font-medium">{e.title}</h4><p className="mt-1 text-muted">{e.place}</p></div>
+                  <span className="text-muted">{e.year}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-      {/* 05 / CONTACT & INQUIRY */}
-      <ContactSection />
+          <h3 className="mt-24 text-3xl font-semibold tracking-tight">What I work with</h3>
+          <dl className="mt-6 border-t border-line">
+            {skills.map((s) => (
+              <div key={s.title} className="grid gap-1 border-b border-line py-5 md:grid-cols-[16rem_1fr]">
+                <dt className="text-lg font-medium">{s.title}</dt>
+                <dd className="text-lg text-muted">{s.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
-      {/* FOOTER */}
-      <Footer />
-    </main>
+        <section id="contact" className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="h2">Need a website? <span className="text-lime">Let&apos;s build it.</span></h2>
+            <p className="mt-6 max-w-md text-lg text-muted">Tell me about your idea or your business. I reply within 24 hours.</p>
+            <ul className="mt-8 space-y-2 text-lg">
+              <li><a className="link inline-block py-1" href={whatsappLink("Hi Shah, I would like to talk about a website.")} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone}</a></li>
+              <li><a className="link inline-block break-all py-1" href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><a className="link inline-block py-1" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a className="link inline-block py-1" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+          </div>
+          <div className="lg:col-span-7"><ContactForm /></div>
+        </section>
+      </main>
+      <footer className="border-t border-line">
+        <div className="wrap flex flex-wrap justify-between gap-4 py-8 text-muted">
+          <p>© 2026 {site.name}. Lahore, Pakistan.</p>
+          <a href="#main" className="link py-1">Back to top</a>
+        </div>
+      </footer>
+    </>
   );
 }

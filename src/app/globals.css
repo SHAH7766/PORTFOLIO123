@@ -1,179 +1,83 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-bg: #080A0A;
-  --color-brand-surface: #111615;
-  --color-brand-card: #141A18;
-  --color-brand-card-hover: #19221F;
-  --color-brand-lime: #C6FF4D;
-  --color-brand-lime-hover: #D8FF70;
-  --color-brand-lime-glow: rgba(198, 255, 77, 0.35);
-  --color-brand-lime-muted: rgba(198, 255, 77, 0.12);
-  --color-brand-text: #F5F7F2;
-  --color-brand-muted: #929B96;
-  --color-brand-border: #252D29;
-  --color-brand-border-light: #343E39;
-  --font-display: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-:root {
-  --bg-primary: #080A0A;
-  --bg-secondary: #111615;
-  --accent-lime: #C6FF4D;
-  --text-primary: #F5F7F2;
-  --text-secondary: #929B96;
-  --border-color: #252D29;
-}
-
-* {
-  box-sizing: border-box;
+  --color-bg: #080a0a;
+  --color-surface: #111615;
+  --color-line: #252d29;
+  --color-lime: #c6ff4d;
+  --color-text: #f5f7f2;
+  --color-muted: #a3ada7;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
-  scroll-behavior: smooth;
-  background-color: #080A0A;
-  color: #F5F7F2;
+  background: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: dark;
+  scrollbar-color: #3a453f var(--color-bg);
+}
+body { font-family: var(--font-sans); overflow-x: clip; }
+section[id], article[id] { scroll-margin-top: 6rem; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-lime); color: var(--color-bg); }
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 4px; border-radius: 4px; }
+button:not(:disabled) { cursor: pointer; }
+
+@layer components {
+.wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.h2 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 600; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.75rem 1.6rem;
+  border-radius: 999px; font-weight: 600; white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out-soft);
+}
+.btn:active { transform: scale(0.97); }
+.btn-lime { background: var(--color-lime); color: var(--color-bg); }
+.btn-lime:hover { background: var(--color-text); }
+.btn-line { border: 1px solid #4a5650; }
+.btn-line:hover { border-color: var(--color-lime); color: var(--color-lime); }
+
+.link { text-decoration: underline; text-decoration-color: var(--color-lime); text-underline-offset: 0.35em; text-decoration-thickness: 1px; transition: color 0.2s; }
+.link:hover { color: var(--color-lime); }
+
+.field { width: 100%; border-radius: 0.75rem; border: 1px solid #56635c; background: var(--color-bg); padding: 0.85rem 1rem; font-size: 1rem; }
+.field:focus { outline: 2px solid var(--color-lime); outline-offset: 1px; }
+.field::placeholder { color: #8b9690; }
 }
 
-body {
-  background-color: #080A0A;
-  color: #F5F7F2;
-  overflow-x: hidden;
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  selection-background-color: #C6FF4D;
-  selection-color: #080A0A;
-}
+/* Hero ring: a still picture first, the live 3D fades in over it. */
+.ring { position: relative; height: clamp(18rem, 50svh, 36rem); touch-action: pan-y; cursor: grab; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+@media (max-width: 767px) { .ring { height: 19rem; } }
+.ring:active { cursor: grabbing; }
+.ring img, .ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring img { object-fit: cover; transition: opacity 0.6s; }
+.ring canvas { opacity: 0; transition: opacity 0.6s; }
+.ring[data-ready] canvas { opacity: 1; }
+.ring[data-ready] img { opacity: 0; }
 
-::selection {
-  background-color: #C6FF4D;
-  color: #080A0A;
-}
+.shot { overflow: hidden; border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-surface); }
+.shot img { width: 100%; height: auto; display: block; }
 
-::-moz-selection {
-  background-color: #C6FF4D;
-  color: #080A0A;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .shot img { transition: transform 0.9s var(--ease-out-soft); }
+  a:hover > .shot img, a:focus-visible > .shot img { transform: scale(1.035); }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
+  /* Scroll effects run in CSS, so content stays visible where unsupported. */
+  @supports (animation-timeline: view()) {
+    .tilt { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 100%; }
+    .fill { animation: fill linear both; animation-timeline: view(); animation-range: cover 15% cover 45%; }
+  }
+  @keyframes tilt { from { transform: perspective(1400px) rotateX(-16deg) scale(0.94); } to { transform: perspective(1400px) rotateX(0) scale(1); } }
+  @keyframes fill { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
 }
+.fill { background: linear-gradient(var(--color-text), var(--color-text)) no-repeat 0 0 / 100% 100%, #56635c; -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-::-webkit-scrollbar-track {
-  background: #080A0A;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #252D29;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #C6FF4D;
-}
-
-/* Glassmorphism */
-.glass-panel {
-  background: rgba(17, 22, 21, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid #252D29;
-}
-
-.glass-panel-glow {
-  background: rgba(17, 22, 21, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(198, 255, 77, 0.25);
-  box-shadow: 0 0 35px -5px rgba(198, 255, 77, 0.15);
-}
-
-.glass-card {
-  background: linear-gradient(135deg, rgba(20, 26, 24, 0.85) 0%, rgba(14, 18, 17, 0.6) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid #252D29;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card:hover {
-  border-color: rgba(198, 255, 77, 0.4);
-  box-shadow: 0 10px 40px -10px rgba(198, 255, 77, 0.12);
-}
-
-/* Background Grids and Lighting */
-.bg-cyber-grid {
-  background-size: 50px 50px;
-  background-image:
-    linear-gradient(to right, rgba(37, 45, 41, 0.4) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 45, 41, 0.4) 1px, transparent 1px);
-}
-
-.bg-radial-lime {
-  background: radial-gradient(circle at 50% 30%, rgba(198, 255, 77, 0.08) 0%, transparent 65%);
-}
-
-.bg-radial-spotlight {
-  background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(198, 255, 77, 0.06), transparent 40%);
-}
-
-/* Typography styles */
-.font-display {
-  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-/* Glow Utilities */
-.text-glow-lime {
-  text-shadow: 0 0 20px rgba(198, 255, 77, 0.5);
-}
-
-.box-glow-lime {
-  box-shadow: 0 0 30px rgba(198, 255, 77, 0.25);
-}
-
-/* Infinite Marquee */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 35s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Floating animation */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1deg); }
-}
-
-.animate-float {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-@keyframes floatReverse {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(12px) rotate(-1.5deg); }
-}
-
-.animate-float-reverse {
-  animation: floatReverse 7s ease-in-out infinite;
-}
-
-/* Pulse lime ring */
-@keyframes pulseLime {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(198, 255, 77, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(198, 255, 77, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(198, 255, 77, 0); }
-}
-
-.pulse-indicator {
-  animation: pulseLime 2s infinite;
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
