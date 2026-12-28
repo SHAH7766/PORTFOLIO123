@@ -5,7 +5,7 @@ export const site = {
   description:
     "I build modern, fast websites and web apps for businesses. Custom development, redesigns, landing pages and AI tools, from Lahore to anywhere.",
   // Set NEXT_PUBLIC_SITE_URL in Vercel when a custom domain is connected.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shahdev-tau.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shahdeveloper.vercel.app",
   email: "shahussainbadshah786@gmail.com",
   phone: "+92 335 4383511",
   whatsapp: "923354383511",
