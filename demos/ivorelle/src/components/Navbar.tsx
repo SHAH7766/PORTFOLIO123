@@ -49,7 +49,7 @@ export default function Navbar() {
         </Link>
 
         {/* DESKTOP NAV */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => {
             const isActive = location.pathname === link.path;
             return (
@@ -74,7 +74,7 @@ export default function Navbar() {
         </nav>
 
         {/* BOOK APPOINTMENT CTA */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden lg:flex items-center">
           <Link
             to="/booking"
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#29231F] text-[#F8F5F0] text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:bg-[#A77B55] shadow-md hover:shadow-lg"
@@ -87,7 +87,7 @@ export default function Navbar() {
         {/* MOBILE MENU TOGGLE */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden w-10 h-10 rounded-full bg-[#EAE2D8] flex items-center justify-center text-[#29231F]"
+          className="lg:hidden w-10 h-10 rounded-full bg-[#EAE2D8] flex items-center justify-center text-[#29231F]"
           aria-label="Toggle menu"
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -102,7 +102,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="absolute top-full left-0 right-0 bg-[#F8F5F0] border-b border-[#EAE2D8] shadow-xl md:hidden px-6 py-8 flex flex-col gap-6"
+            className="absolute top-full left-0 right-0 bg-[#F8F5F0] border-b border-[#EAE2D8] shadow-xl lg:hidden px-6 py-8 flex flex-col gap-6"
           >
             <nav className="flex flex-col gap-4">
               {navLinks.map((link) => (

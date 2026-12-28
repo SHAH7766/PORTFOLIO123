@@ -4,10 +4,17 @@ import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import Ring from "@/components/Ring";
+import Scene from "@/components/Scene";
 import ServiceArt from "@/components/ServiceArt";
 import Tilt from "@/components/Tilt";
 import Work from "@/components/Work";
 import { education, experience, moreProjects, projects, services, site, skills, steps, whatsappLink } from "@/lib/data";
+
+const demos = [
+  { id: "navelle", text: "Ten pages, with step by step booking" },
+  { id: "zaribelle", text: "One page, in English and Urdu" },
+  { id: "ivorelle", text: "Six pages, with a filterable service menu" },
+].map((d) => ({ ...projects.find((p) => p.id === d.id)!, text: d.text }));
 
 const ringIds = projects.map((p) => p.id);
 
@@ -19,15 +26,15 @@ export default function Home() {
         <section data-hero className="hero">
           <div className="stage">
             <Ring ids={ringIds} />
-            <div className="hero-copy wrap grid items-end gap-x-12 gap-y-6 pt-10 md:pt-14 lg:grid-cols-12">
-              <h1 className="text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.045em] lg:col-span-8">
+            <div className="hero-copy wrap grid items-end gap-x-12 gap-y-4 pt-7 md:gap-y-6 md:pt-14 lg:grid-cols-12">
+              <h1 className="text-[clamp(2.1rem,10.4vw,2.8rem)] md:text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.045em] lg:col-span-8">
                 I build websites that move businesses <span className="text-lime">forward.</span>
               </h1>
               <div className="lg:col-span-4">
-                <p className="max-w-md text-lg text-muted">
+                <p className="max-w-md text-muted md:text-lg">
                   I am Shah Hussain, a freelance web developer in Lahore. I design and build fast, modern websites and web apps.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-5 flex flex-wrap gap-3 md:mt-6">
                   <a href="#work" className="btn btn-lime">See my work</a>
                   <a href="#contact" className="btn btn-line">Start a project</a>
                 </div>
@@ -52,6 +59,32 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="overflow-clip bg-text text-bg">
+          <div className="wrap grid items-center gap-x-12 gap-y-6 pt-20 md:pt-28 lg:grid-cols-[1fr_1.1fr] lg:py-20">
+            <div>
+              <h2 className="h2">Walk through a whole website.</h2>
+              <p className="mt-5 max-w-md text-lg">Three salon designs you can open and click through, from the first page to the booking form. The salon names are made up.</p>
+              <ul className="mt-8 border-t border-bg/25">
+                {demos.map((d) => (
+                  <li key={d.id}>
+                    <a href={d.live} target="_blank" rel="noopener noreferrer" className="demo-row">
+                      <span><span className="block font-display text-2xl font-semibold tracking-tight">{d.title}</span><span className="block">{d.text}</span></span>
+                      <span className="demo-go">Open</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Scene className="fan">
+              {["zaribelle", "navelle", "ivorelle"].map((id, i) => (
+                <div key={id} className="phone" style={{ "--k": i - 1 } as React.CSSProperties}>
+                  <div className="screen"><Image src={`/phone/${id}.webp`} alt="" width={468} height={1980} sizes="15rem" /></div>
+                </div>
+              ))}
+            </Scene>
+          </div>
         </section>
 
         <section id="services" className="wrap py-20 md:py-28">
@@ -102,11 +135,11 @@ export default function Home() {
 
         <section id="about" className="wrap py-20 md:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="w-full max-w-md lg:col-span-5 lg:max-w-none">
               <Tilt className="rounded-2xl"><Image src="/portrait.jpg" alt="Shah Hussain at his desk, wearing glasses and a dark blazer" width={1000} height={914} sizes="(min-width: 1024px) 38vw, 92vw" className="aspect-[4/5] w-full rounded-2xl object-cover" /></Tilt>
             </div>
             <div className="lg:col-span-7">
-              <h2 className="h2 fill">Development is more than just writing code.</h2>
+              <h2 className="h2">Development is more than just writing code.</h2>
               <div className="mt-7 max-w-prose space-y-4 text-lg text-muted">
                 <p>I work with businesses, startups and entrepreneurs to turn their ideas into professional websites.</p>
                 <p>Whether you need a site built from scratch or an old one made modern, I handle it from design to launch. I also build full web applications and AI tools.</p>

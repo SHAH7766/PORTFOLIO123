@@ -1,3 +1,5 @@
+import Scene from "@/components/Scene";
+
 /** Small CSS 3D scenes, one per service. Decorative. */
 /* eslint-disable @next/next/no-img-element */
 const shot = (id: string) => <img src={`/ring/${id}.webp`} alt="" width={576} height={360} loading="lazy" />;
@@ -41,5 +43,5 @@ const art = [Layers, Prism, Flip, Phone];
 
 export default function ServiceArt({ index }: { index: number }) {
   const Art = art[index];
-  return <div className="art" aria-hidden="true"><Art /></div>;
+  return <Scene className="art"><Art /></Scene>;
 }

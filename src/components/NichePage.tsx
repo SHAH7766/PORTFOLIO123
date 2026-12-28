@@ -4,6 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import Frame from "@/components/Frame";
 import Nav from "@/components/Nav";
+import Scene from "@/components/Scene";
 import Tilt from "@/components/Tilt";
 import { projects, site, whatsappLink } from "@/lib/data";
 import type { Niche } from "@/lib/niches";
@@ -36,7 +37,7 @@ export default function NichePage({ niche }: { niche: Niche }) {
                 <a href="#examples" className="btn btn-dark-line">See examples</a>
               </div>
             </div>
-            <div className={`fan ${niche.phones.length === 1 ? "fan-one" : ""}`} aria-hidden="true">
+            <Scene className={`fan ${niche.phones.length === 1 ? "fan-one" : ""}`}>
               {niche.phones.length === 1 && (
                 <div className="slab"><Image src={`/work/${niche.phones[0]}.webp`} alt="" width={1280} height={800} sizes="(min-width: 1024px) 40vw, 80vw" /></div>
               )}
@@ -45,7 +46,7 @@ export default function NichePage({ niche }: { niche: Niche }) {
                   <div className="screen"><Image src={`/phone/${id}.webp`} alt="" width={468} height={1980} sizes="15rem" priority={i === Math.floor(niche.phones.length / 2)} /></div>
                 </div>
               ))}
-            </div>
+            </Scene>
           </div>
         </section>
 

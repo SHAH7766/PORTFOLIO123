@@ -22,9 +22,11 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
  */
 export async function mountRing(el: HTMLElement, ids: string[]) {
   const hero = el.closest<HTMLElement>("[data-hero]")!;
+  const copy = hero.querySelector<HTMLElement>(".hero-copy")!;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   const renderer = new WebGLRenderer({ alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  // Sharp enough for moving pictures, and light enough to scroll smoothly.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 1.25));
   await breathe();
 
   const count = ids.length;
@@ -95,6 +97,9 @@ export async function mountRing(el: HTMLElement, ids: string[]) {
   let width = 1;
   let height = 1;
   let phone = false;
+  let copyEnd = 0;
+  let shown = -1;
+  let aimed = false;
   let frame = 0;
   let visible = true;
   let last = 0;
@@ -144,7 +149,9 @@ export async function mountRing(el: HTMLElement, ids: string[]) {
     const open = smooth(clamp(progress / 0.72));
 
     // The ring sits in a band at the bottom; the wall uses the whole stage.
-    const band = phone ? Math.min(304, height * 0.42) : clamp(window.innerHeight * 0.52, 288, 600);
+    // It never takes more than the room left under the text and buttons.
+    const room = (height - copyEnd - 34) / 0.87;
+    const band = phone ? clamp(room, 110, Math.min(304, height * 0.42)) : Math.min(clamp(window.innerHeight * 0.52, 288, 600), Math.max(room, 200));
     const shift = height / 2 - band / 2 - (phone ? 26 : 14);
     camera.fov = (Math.atan((HALF_FOV * height) / band) * 360) / Math.PI;
     camera.aspect = width / height;
@@ -200,8 +207,12 @@ export async function mountRing(el: HTMLElement, ids: string[]) {
     });
 
     dust.rotation.y = turn * 0.35 + progress * 0.5;
-    hero.style.setProperty("--p", progress.toFixed(3));
-    hero.toggleAttribute("data-away", progress > 0.3);
+    if (progress !== shown) {
+      shown = progress;
+      copy.style.opacity = String(clamp(1 - progress * 4));
+      copy.style.transform = `translate3d(0, ${progress * -144}px, 0)`;
+      copy.style.visibility = progress > 0.3 ? "hidden" : "";
+    }
   };
 
   const pick = () => {
@@ -230,8 +241,10 @@ export async function mountRing(el: HTMLElement, ids: string[]) {
     spin *= Math.exp(-2.4 * dt);
     if (!still) lean.lerp(pointer, 1 - Math.exp(-3 * dt));
 
-    hovered = pointerIn && !dragging && intro === 1 ? pick() : undefined;
-    el.style.cursor = hovered ? "pointer" : "";
+    if (!pointerIn || dragging || intro < 1) hovered = undefined;
+    else if (aimed || progress === 0) hovered = pick();
+    aimed = false;
+    if (el.style.cursor !== (hovered ? "pointer" : "")) el.style.cursor = hovered ? "pointer" : "";
     let settling = false;
     for (const card of cards) {
       const to = card.mesh.name === hovered ? 1 : 0;
@@ -260,6 +273,7 @@ export async function mountRing(el: HTMLElement, ids: string[]) {
     width = el.clientWidth;
     height = el.clientHeight;
     phone = width < 768;
+    copyEnd = copy.offsetTop + copy.offsetHeight;
     renderer.setSize(width, height, false);
     layout();
     renderer.render(scene, camera);
@@ -279,6 +293,7 @@ export async function mountRing(el: HTMLElement, ids: string[]) {
   const onMove = (e: PointerEvent) => {
     if (e.pointerType === "mouse") {
       aim(e);
+      aimed = true;
       pointerIn = e.target instanceof Node && el.contains(e.target);
     }
     if (!dragging) return;
@@ -330,6 +345,7 @@ export async function mountRing(el: HTMLElement, ids: string[]) {
   progress = scrolled();
   resize();
   sizes.observe(el);
+  sizes.observe(copy);
   sight.observe(el);
   el.dataset.ready = "";
   el.addEventListener("pointerdown", onDown);

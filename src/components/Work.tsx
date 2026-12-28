@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Frame from "@/components/Frame";
 import Tilt from "@/components/Tilt";
@@ -12,11 +12,12 @@ const filters: Filter[] = ["All", ...categories];
 
 export default function Work() {
   const [filter, setFilter] = useState<Filter>("All");
-  const [expanded, setExpanded] = useState(false);
+  const reel = useRef<HTMLDivElement>(null);
   const shown = projects.filter((p) => filter === "All" || p.category === filter);
 
   const choose = (next: Filter) => {
     if (next === filter) return;
+    reel.current?.scrollTo({ left: 0, behavior: "instant" });
     if (!document.startViewTransition) return setFilter(next);
     document.startViewTransition(() => flushSync(() => setFilter(next)));
   };
@@ -33,14 +34,13 @@ export default function Work() {
       </div>
       <p className="sr-only" aria-live="polite">{shown.length} projects shown</p>
 
-      <div className="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-6">
-        {shown.map((p, i) => {
-          // Keep the page short on phones until asked for more.
-          const tucked = i >= 6 && filter === "All" && !expanded;
+      <p className="mt-8 text-muted md:hidden">Swipe to see all {shown.length}.</p>
+      <div ref={reel} className="reel mt-4 md:mt-12 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-16 lg:grid-cols-6">
+        {shown.map((p) => {
           const big = p.featured && filter === "All";
           const href = p.live ?? p.code;
           return (
-            <article key={p.id} id={p.id} style={{ viewTransitionName: `work-${p.id}` }} className={`${big ? "lg:col-span-3" : "lg:col-span-2"} ${tucked ? "max-md:hidden" : ""}`}>
+            <article key={p.id} id={p.id} style={{ viewTransitionName: `work-${p.id}` }} className={`${big ? "lg:col-span-3" : "lg:col-span-2"}`}>
               <Frame href={href}>
                 <Tilt className="shot">
                   <Image src={`/work/${p.id}.webp`} alt="" width={1280} height={800}
@@ -61,9 +61,6 @@ export default function Work() {
           );
         })}
       </div>
-      {filter === "All" && !expanded && (
-        <button type="button" className="btn btn-line mt-12 md:hidden" onClick={() => setExpanded(true)}>Show all {projects.length} projects</button>
-      )}
     </>
   );
 }

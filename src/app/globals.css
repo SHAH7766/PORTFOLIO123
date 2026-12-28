@@ -20,6 +20,7 @@ html {
   color-scheme: dark;
   scrollbar-color: #3a453f var(--color-bg);
 }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 html, body { overflow-x: clip; }
 body { font-family: var(--font-sans); }
 main { overflow-x: clip; }
@@ -60,10 +61,9 @@ button:not(:disabled) { cursor: pointer; }
 
 /* Hero: the stage stays pinned while the ring opens into a wall of sites. */
 .hero { height: 230svh; }
-.stage { position: sticky; top: 4.5rem; height: calc(100svh - 4.5rem); min-height: 34rem; overflow: clip; }
-.hero-copy { position: relative; pointer-events: none; opacity: calc(1 - var(--p, 0) * 4); transform: translateY(calc(var(--p, 0) * -9rem)); }
+.stage { position: sticky; top: 4.5rem; height: calc(100svh - 4.5rem); min-height: 30rem; overflow: clip; background: radial-gradient(75% 48% at 50% 96%, rgb(198 255 77 / 0.2), transparent 72%); }
+.hero-copy { position: relative; pointer-events: none; }
 .hero-copy a { pointer-events: auto; }
-.hero[data-away] .hero-copy { visibility: hidden; }
 .ring { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
 .ring:active { cursor: grabbing; }
 .ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s; }
@@ -73,7 +73,11 @@ button:not(:disabled) { cursor: pointer; }
 .ring[data-flat] .ring-still { display: block; }
 .hero:has([data-flat]) { height: auto; }
 @media (prefers-reduced-motion: reduce) { .hero { height: auto; } .stage { position: relative; top: 0; } }
-@media (max-height: 640px) { .hero { height: auto; } .stage { position: relative; top: 0; height: 42rem; } }
+/* Only for phones held sideways and very short windows. Upright phones must not depend on
+   screen height, because it changes while scrolling when the address bar hides. */
+@media (max-height: 540px) and (min-width: 540px) { .hero { height: auto; } .stage { position: relative; top: 0; height: 36rem; } }
+@media (max-width: 767px) { .hero-copy .btn { min-height: 3rem; padding-inline: clamp(0.95rem, 4.6vw, 1.6rem); } }
+@media (max-width: 359px) { .hero-copy .btn { padding-inline: 0.8rem; font-size: 0.92rem; } }
 
 /* Cards that lean toward the mouse */
 .lean { perspective: 1100px; }
@@ -81,6 +85,16 @@ button:not(:disabled) { cursor: pointer; }
 .lean-face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.28), transparent 55%); }
 .lean:hover .lean-face { box-shadow: 0 2.2rem 4rem -1.5rem rgb(198 255 77 / 0.28); }
 .lean:hover .lean-face::after { opacity: 1; }
+
+/* Moving scenes rest while they are off screen, so scrolling stays smooth. */
+.scene:not([data-on]) *, .scene:not([data-on]) { animation-play-state: paused !important; }
+
+/* Projects: a grid on wide screens, a row to swipe on phones */
+@media (max-width: 767px) {
+  .reel { position: relative; display: flex; gap: 1rem; margin-inline: -1.25rem; padding-inline: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+  .reel::-webkit-scrollbar { display: none; }
+  .reel > article { flex: 0 0 min(84%, 24rem); scroll-snap-align: start; }
+}
 
 /* Project screenshots */
 .shot { overflow: hidden; border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-surface); }
@@ -90,7 +104,7 @@ button:not(:disabled) { cursor: pointer; }
 .deck { display: grid; gap: 1.5rem; view-timeline-name: --deck; }
 .deck-card { display: grid; align-items: center; gap: 2rem; border-radius: 1.75rem; padding: clamp(1.5rem, 4vw, 4rem); overflow: clip; transform-origin: 50% 0; }
 @media (min-width: 900px) { .deck-card { grid-template-columns: 1fr 1.1fr; min-height: 30rem; } }
-@media (min-height: 720px) { .deck > li { position: sticky; top: calc(5.75rem + var(--i) * 0.9rem); } }
+@media (min-width: 900px) and (min-height: 720px) { .deck > li { position: sticky; top: calc(5.75rem + var(--i) * 0.9rem); } }
 
 .art { display: grid; place-items: center; height: clamp(15rem, 34vw, 23rem); perspective: 1200px; }
 .art > *, .art > * > * { transform-style: preserve-3d; }
@@ -122,6 +136,11 @@ button:not(:disabled) { cursor: pointer; }
 .fan-one { --fw: clamp(9.5rem, 15vw, 14rem); }
 .fan-one .phone { --pose: translateX(-66%) translateZ(4rem) rotateY(16deg) rotateZ(-3deg); }
 .slab { position: absolute; top: 14%; left: 14%; width: 100%; border-radius: 1rem; overflow: hidden; border: 0.5rem solid var(--color-bg); transform: rotateY(-26deg) rotateX(7deg) rotateZ(2deg); box-shadow: 2rem 3rem 5rem rgb(8 10 10 / 0.35); }
+
+.demo-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; border-bottom: 1px solid rgb(8 10 10 / 0.25); transition: padding 0.35s var(--ease-out-soft); }
+.demo-go { flex: none; border-radius: 999px; background: var(--color-bg); color: var(--color-text); padding: 0.6rem 1.3rem; font-weight: 600; transition: background-color 0.25s, color 0.25s; }
+.demo-row:hover { padding-inline-start: 0.75rem; }
+.demo-row:hover .demo-go { background: var(--color-lime); color: var(--color-bg); }
 
 .chat-scene { perspective: 1200px; display: grid; place-items: center; }
 .chat { width: min(100%, 25rem); border-radius: 1.6rem; overflow: hidden; background: #e9e4da; color: var(--color-bg); transform: rotateY(-16deg) rotateX(7deg); box-shadow: 1.5rem 2.5rem 4rem rgb(0 0 0 / 0.5); transition: transform 0.8s var(--ease-out-soft); }
@@ -173,18 +192,15 @@ button:not(:disabled) { cursor: pointer; }
 
   /* Scroll effects run in CSS, so content stays visible where unsupported. */
   @supports (animation-timeline: view()) {
-    .tilt { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 100%; }
-    .rise, .h2:not(.fill) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; transform-origin: 0 100%; }
+    .rise, .h2 { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+    @media (min-width: 768px) { .tilt { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; } }
     .deck > li .deck-card { animation: settle linear both; animation-timeline: --deck; animation-range: exit-crossing calc(var(--i) * 22%) exit-crossing calc(var(--i) * 22% + 30%); }
     .deck > li:last-child .deck-card { animation: none; }
-    .fill { animation: fill linear both; animation-timeline: view(); animation-range: cover 15% cover 45%; }
   }
-  @keyframes rise { from { transform: perspective(900px) translateY(3rem) rotateX(-35deg); } to { transform: none; } }
+  @keyframes rise { from { transform: translateY(2.5rem); } to { transform: none; } }
   @keyframes settle { to { transform: perspective(1400px) scale(0.93) rotateX(5deg); } }
-  @keyframes tilt { from { transform: perspective(1400px) rotateX(-26deg) scale(0.9); } to { transform: perspective(1400px) rotateX(0) scale(1); } }
-  @keyframes fill { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+  @keyframes tilt { from { transform: translateY(3rem) scale(0.92); } to { transform: none; } }
 }
-.fill { background: linear-gradient(var(--color-text), var(--color-text)) no-repeat 0 0 / 100% 100%, #56635c; -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 ::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 @media (prefers-reduced-motion: reduce) {
