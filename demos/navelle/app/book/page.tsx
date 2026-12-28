@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
-import Link from 'next/link';
+import Link from '@/components/PlainLink';
 import { useSearchParams } from 'next/navigation';
 import { SafeImage } from '@/components/SafeImage';
 import { Sparkles, Check, Clock, Calendar, User, Phone, Mail, CheckCircle2, ArrowRight, ArrowLeft, ShieldCheck } from 'lucide-react';

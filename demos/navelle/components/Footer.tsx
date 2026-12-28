@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import Link from '@/components/PlainLink';
 import { MapPin, Phone, Mail, Clock, ShieldCheck, Heart, } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 

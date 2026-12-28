@@ -1,17 +1,17 @@
 1:"$Sreact.fragment"
-2:"static/chunks/246-765138ac6b8e4102.js"
-3:"static/chunks/app/layout-2a3d707b84934752.js"
-4:I[8998,["246","$2","177","$3"],"default"]
+2:"static/chunks/114-1716ed909354876f.js"
+3:"static/chunks/app/layout-3af1013b6c61c962.js"
+4:I[5727,["114","$2","177","$3"],"default"]
 5:I[7121,[],""]
 6:I[4581,[],""]
-7:"static/chunks/app/not-found-79bd8971d8e8fb35.js"
-8:I[8570,["246","$2","345","$7"],"default"]
-9:I[5384,["246","$2","177","$3"],"default"]
-a:I[2008,["246","$2","177","$3"],"default"]
-b:I[6010,["246","$2","177","$3"],"default"]
+7:"static/chunks/app/not-found-eb6436659073d7f1.js"
+8:I[8570,["345","$7"],"default"]
+9:I[5384,["114","$2","177","$3"],"default"]
+a:I[3069,["114","$2","177","$3"],"default"]
+b:I[6010,["114","$2","177","$3"],"default"]
 12:I[1304,[],"ClientPageRoot"]
-13:"static/chunks/45-0c1e1b9a9a826250.js"
-14:"static/chunks/app/gallery/page-16b9978f3e81fba1.js"
+13:"static/chunks/45-6371ae981b7b5854.js"
+14:"static/chunks/app/gallery/page-61e224b1ea2536e1.js"
 15:I[7868,["45","$13","235","$14"],"default"]
 18:I[484,[],"OutletBoundary"]
 19:"$Sreact.suspense"
@@ -26,7 +26,7 @@ d:X
 10:C
 11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L12",null,{"Component":"$15","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@16","$@17"]}}],null,["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":"$@1b","v":null,"s":"$d"}}]]
 e:[["children",{"s":"gallery","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demo/navelle/_next/static/css/d6351715c80632ea.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"__variable_11fbe6 __variable_234161","children":["$","body",null,{"className":"flex flex-col min-h-screen antialiased selection:bg-[#D4AF37]/30 selection:text-[#4A1525]","children":[["$","div",null,{"dir":"ltr","style":{"background":"#101413","color":"#f5f7f2","fontSize":13,"lineHeight":"18px","padding":"9px 16px","textAlign":"center","fontFamily":"system-ui, sans-serif"},"children":["Demo design by Shah Hussain. This salon is made up."," ",["$","a",null,{"href":"/salons#contact","style":{"color":"#c6ff4d","textDecoration":"underline","textUnderlineOffset":3,"whiteSpace":"nowrap"},"children":"Get one like it"}]]}],["$","$L4",null,{}],["$","main",null,{"className":"flex-grow","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","$L8",null,{}],[]]}]}],["$","$L9",null,{}],["$","$La",null,{}],["$","$Lb",null,{}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Navelle Salon | Demo salon website by Shah Hussain"}],["$","meta","1",{"name":"description","content":"A demo website for a made-up women's beauty salon in Lahore, with bridal packages, a gallery and booking."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230A2540'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' font-family='serif' font-weight='700' fill='%23D4AF37'%3EN%3C/text%3E%3C/svg%3E"}],["$","$L20","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$d"}},"a":"$@22","u":"$@23","b":"rTqSesTqP2ZkTD6QqtGYu"}
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demo/navelle/_next/static/css/d6351715c80632ea.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"__variable_11fbe6 __variable_234161","children":["$","body",null,{"className":"flex flex-col min-h-screen antialiased selection:bg-[#D4AF37]/30 selection:text-[#4A1525]","children":[["$","div",null,{"dir":"ltr","style":{"background":"#101413","color":"#f5f7f2","fontSize":13,"lineHeight":"18px","padding":"9px 16px","textAlign":"center","fontFamily":"system-ui, sans-serif"},"children":["Demo design by Shah Hussain. This salon is made up."," ",["$","a",null,{"href":"/salons#contact","style":{"color":"#c6ff4d","textDecoration":"underline","textUnderlineOffset":3,"whiteSpace":"nowrap"},"children":"Get one like it"}]]}],["$","$L4",null,{}],["$","main",null,{"className":"flex-grow","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","$L8",null,{}],[]]}]}],["$","$L9",null,{}],["$","$La",null,{}],["$","$Lb",null,{}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Navelle Salon | Demo salon website by Shah Hussain"}],["$","meta","1",{"name":"description","content":"A demo website for a made-up women's beauty salon in Lahore, with bridal packages, a gallery and booking."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230A2540'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' font-family='serif' font-weight='700' fill='%23D4AF37'%3EN%3C/text%3E%3C/svg%3E"}],["$","$L20","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$d"}},"a":"$@22","u":"$@23","b":"pbv_5iQR4G8kZ0_Egb0a_"}
 16:{}
 17:"$11:0:1:d:r:props:children:0:props:serverProvidedParams:params"
 1a:null

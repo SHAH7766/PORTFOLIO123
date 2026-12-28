@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/PlainLink';
 import { Check, Sparkles, Phone, Calendar } from 'lucide-react';
 import { BridalPackage } from '@/types';
 import { formatPKR } from '@/lib/utils';

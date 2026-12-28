@@ -3,4 +3,4 @@
 :HL["/demo/navelle/_next/static/css/d6351715c80632ea.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"contact","h":96,"c":"$Q2"}]]
-0:{"b":"rTqSesTqP2ZkTD6QqtGYu","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"pbv_5iQR4G8kZ0_Egb0a_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,7 +1,7 @@
 'use client';
 
 import { SafeImg, SafeImage } from '@/components/SafeImage';
-import Link from 'next/link';
+import Link from '@/components/PlainLink';
 import { Calendar, Phone, Star, ShieldCheck, Award, Heart, Sparkles, CheckCircle2, ArrowRight, } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 import { services } from '@/data/services';

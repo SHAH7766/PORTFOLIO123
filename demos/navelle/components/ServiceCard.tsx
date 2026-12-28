@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/PlainLink';
 import { Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { Service } from '@/types';
 import { formatPKR } from '@/lib/utils';
