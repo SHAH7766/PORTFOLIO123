@@ -136,7 +136,10 @@ export default function Home() {
         <section id="about" className="wrap py-20 md:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="w-full max-w-md lg:col-span-5 lg:max-w-none">
-              <Tilt className="rounded-2xl"><Image src="/portrait.jpg" alt="Shah Hussain at his desk, wearing glasses and a dark blazer" width={1000} height={914} sizes="(min-width: 1024px) 38vw, 92vw" className="aspect-[4/5] w-full rounded-2xl object-cover" /></Tilt>
+              <Tilt className="pop">
+                <div className="pop-room"><Image src="/portrait-room.webp" alt="" fill sizes="(min-width: 1024px) 40vw, 28rem" /></div>
+                <Image src="/portrait-cut.webp" alt="Shah Hussain, wearing glasses and a dark blazer" width={1000} height={914} sizes="(min-width: 1024px) 40vw, 28rem" className="pop-me" />
+              </Tilt>
             </div>
             <div className="lg:col-span-7">
               <h2 className="h2">Development is more than just writing code.</h2>

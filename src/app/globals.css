@@ -100,6 +100,14 @@ button:not(:disabled) { cursor: pointer; }
 .shot { overflow: hidden; border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-surface); }
 .shot img { display: block; width: 100%; height: auto; }
 
+/* Portrait: the room sits in a frame, the person stands in front and rises above it */
+.pop { aspect-ratio: 1000 / 914; }
+.pop-room { position: absolute; inset: 15% 0 0; overflow: hidden; border-radius: 1.75rem; border: 1px solid var(--color-line); background: var(--color-surface); box-shadow: 0 0 5rem rgb(198 255 77 / 0.16); }
+.pop-room img { object-fit: cover; object-position: 50% 100%; transform: scale(1.06); }
+.pop-me { position: relative; display: block; width: 100%; height: auto; border-radius: 0 0 1.75rem 1.75rem; transform: translateZ(44px) scale(0.96); }
+.lean .pop { transform-style: preserve-3d; box-shadow: none; }
+.lean .pop::after { content: none; }
+
 /* Services: panels that stack on top of each other */
 .deck { display: grid; gap: 1.5rem; view-timeline-name: --deck; }
 .deck-card { display: grid; align-items: center; gap: 2rem; border-radius: 1.75rem; padding: clamp(1.5rem, 4vw, 4rem); overflow: clip; transform-origin: 50% 0; }
