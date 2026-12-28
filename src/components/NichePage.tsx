@@ -61,7 +61,7 @@ export default function NichePage({ niche }: { niche: Niche }) {
                 <h3 className="mt-5 text-2xl font-semibold tracking-tight">{p.title}</h3>
                 <p className="mt-2 max-w-prose text-muted">{p.text}</p>
                 {(p.live ?? p.code) && <a className="link mt-2 inline-block py-2" href={p.live ?? p.code} target="_blank" rel="noopener noreferrer">
-                  {p.live ? "Open the site" : "See the code"}<span className="sr-only">: {p.title}</span>
+                  {p.live ? p.live.startsWith("/demo") ? "Open the demo" : "Open the site" : "See the code"}<span className="sr-only">: {p.title}</span>
                 </a>}
               </article>
             ))}

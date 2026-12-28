@@ -29,7 +29,7 @@ export const niches: Record<Niche["slug"], Niche> = {
     phones: ["zaribelle", "navelle", "ivorelle"],
     examplesHeading: "Three salon designs, three moods.",
     examples: ["navelle", "zaribelle", "ivorelle"],
-    examplesNote: "These are concept designs with made-up salon names, to show what is possible.",
+    examplesNote: "These are concept designs with made-up salon names, to show what is possible. Open one and click around: the pages and booking forms work.",
     listHeading: "What your salon website can have.",
     features: [
       { title: "Booking on WhatsApp", text: "Clients choose a service and the message is written for them." },

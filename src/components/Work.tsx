@@ -54,7 +54,7 @@ export default function Work() {
               <p className="mt-2 max-w-prose text-muted">{p.text}</p>
               <p className="mt-3 text-sm text-muted">{p.tech.join(", ")}</p>
               {href && <div className="mt-3 flex gap-6">
-                {p.live && <a className="link py-2" href={p.live} target="_blank" rel="noopener noreferrer">View site<span className="sr-only">: {p.title}</span></a>}
+                {p.live && <a className="link py-2" href={p.live} target="_blank" rel="noopener noreferrer">{p.live.startsWith("/demo") ? "Open demo" : "View site"}<span className="sr-only">: {p.title}</span></a>}
                 {p.code && <a className="link py-2" href={p.code} target="_blank" rel="noopener noreferrer">Code<span className="sr-only">: {p.title}</span></a>}
               </div>}
             </article>

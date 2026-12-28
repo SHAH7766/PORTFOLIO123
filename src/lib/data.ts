@@ -63,6 +63,7 @@ export const projects: Project[] = [
     category: "Business websites",
     text: "A website for a women's beauty salon in Lahore, with bridal packages, a gallery and WhatsApp booking.",
     tech: ["Next.js", "TypeScript"],
+    live: "/demo/navelle",
     concept: true,
   },
   {
@@ -89,6 +90,7 @@ export const projects: Project[] = [
     category: "Business websites",
     text: "A bridal salon website for Lahore, in English and Urdu, with packages, a gallery and WhatsApp booking.",
     tech: ["React", "Vite", "Tailwind CSS"],
+    live: "/demo/zaribelle",
     concept: true,
   },
   {
@@ -116,6 +118,7 @@ export const projects: Project[] = [
     category: "Business websites",
     text: "A beauty salon website in warm ivory and espresso, with a filterable service menu, a photo gallery and appointment requests.",
     tech: ["React", "TypeScript", "Tailwind CSS"],
+    live: "/demo/ivorelle",
     concept: true,
   },
   {
