@@ -1,9 +1,13 @@
 import Image from "next/image";
+import Backdrop from "@/components/Backdrop";
 import BookingDemo from "@/components/BookingDemo";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import Frame from "@/components/Frame";
 import Nav from "@/components/Nav";
+import Magnet from "@/components/reactbits/Magnet";
+import ShinyText from "@/components/reactbits/ShinyText";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import Scene from "@/components/Scene";
 import Tilt from "@/components/Tilt";
 import { projects, site, whatsappLink } from "@/lib/data";
@@ -33,8 +37,8 @@ export default function NichePage({ niche }: { niche: Niche }) {
               <h1 className="text-[clamp(2.6rem,6vw,5.2rem)] font-semibold leading-[0.96] tracking-[-0.045em]">{niche.heading}</h1>
               <p className="mt-6 max-w-lg text-xl">{niche.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={chat} target="_blank" rel="noopener noreferrer" className="btn btn-dark">Ask on WhatsApp</a>
-                <a href="#examples" className="btn btn-dark-line">See examples</a>
+                <Magnet padding={50} magnetStrength={4} maxOffset={12}><a href={chat} target="_blank" rel="noopener noreferrer" className="btn btn-dark">Ask on WhatsApp</a></Magnet>
+                <Magnet padding={50} magnetStrength={4} maxOffset={12}><a href="#examples" className="btn btn-dark-line">See examples</a></Magnet>
               </div>
             </div>
             <Scene className={`fan ${niche.phones.length === 1 ? "fan-one" : ""}`}>
@@ -73,19 +77,24 @@ export default function NichePage({ niche }: { niche: Niche }) {
           <div className="wrap"><BookingDemo demo={niche.demo} /></div>
         </section>
 
-        <section className="wrap py-20 md:py-28">
+        <section className="relative isolate overflow-clip">
+          <Backdrop kind="dots" />
+          <div className="wrap py-20 md:py-28">
           <h2 className="h2 max-w-3xl">{niche.listHeading}</h2>
-          <ul className="mt-12 grid gap-x-12 md:grid-cols-2">
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {niche.features.map((f) => (
-              <li key={f.title} className="rise border-t border-line py-7">
+              <li key={f.title}>
+                <SpotlightCard className="spot h-full" spotlightColor="#c6ff4d" intensity={0.16} borderGlow={0.8}>
                 <h3 className="text-2xl font-semibold tracking-tight">{f.title}</h3>
                 <p className="mt-2 max-w-prose text-lg text-muted">{f.text}</p>
+                </SpotlightCard>
               </li>
             ))}
           </ul>
+          </div>
         </section>
 
-        <section className="wrap grid gap-10 pb-20 md:pb-28 lg:grid-cols-12">
+        <section className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12">
           <h2 className="h2 lg:col-span-4">Good to know.</h2>
           <div className="border-t border-line lg:col-span-8">
             {niche.questions.map((x) => (
@@ -97,13 +106,16 @@ export default function NichePage({ niche }: { niche: Niche }) {
           </div>
         </section>
 
-        <section id="contact" className="wrap grid gap-12 pb-20 md:pb-28 lg:grid-cols-12">
+        <section id="contact" className="relative isolate overflow-clip">
+          <Backdrop kind="rays" />
+          <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="h2">{niche.closing}</h2>
+            <h2 className="h2"><ShinyText color="#f5f7f2" shineColor="#c6ff4d" speed={1.8} trigger="view">{niche.closing}</ShinyText></h2>
             <p className="mt-6 max-w-md text-lg text-muted">A WhatsApp message is the fastest way. I reply within 24 hours.</p>
             <a href={chat} target="_blank" rel="noopener noreferrer" className="btn btn-lime mt-8">WhatsApp {site.phone}</a>
           </div>
           <div className="lg:col-span-7"><ContactForm greeting={niche.greeting} service="Business website development" /></div>
+          </div>
         </section>
       </main>
       <Footer />

@@ -8,6 +8,8 @@ export default function Ring({ ids }: { ids: string[] }) {
 
   useEffect(() => {
     const el = ref.current!;
+    // Phones show the still picture (see globals.css). The 3D ring kept their processor busy all the time.
+    const wide = window.matchMedia("(min-width: 768px)");
     let stop = () => {};
     let cancelled = false;
 
@@ -25,6 +27,7 @@ export default function Ring({ ids }: { ids: string[] }) {
     };
     let timer = 0;
     const queue = () => {
+      if (!wide.matches) return wide.addEventListener("change", queue, { once: true });
       timer = window.setTimeout(start, 500);
     };
     if (document.readyState === "complete") queue();
@@ -32,6 +35,7 @@ export default function Ring({ ids }: { ids: string[] }) {
     return () => {
       cancelled = true;
       window.removeEventListener("load", queue);
+      wide.removeEventListener("change", queue);
       window.clearTimeout(timer);
       stop();
     };
@@ -39,6 +43,8 @@ export default function Ring({ ids }: { ids: string[] }) {
 
   return (
     <div ref={ref} className="ring" aria-hidden="true">
+      {/* The still is the main picture on phones, so fetch it first there. Desktops only need it without WebGL. */}
+      <link rel="preload" as="image" href="/ring/still-phone.webp" media="(max-width: 767px)" fetchPriority="high" />
       <picture className="ring-still">
         <source media="(max-width: 767px)" srcSet="/ring/still-phone.webp" />
         <img src="/ring/still.webp" alt="" loading="lazy" draggable={false} />

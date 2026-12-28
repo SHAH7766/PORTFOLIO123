@@ -18,7 +18,6 @@ export const whatsappLink = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export type Category = "Business websites" | "Food and shops" | "Apps and AI";
-export const categories: Category[] = ["Business websites", "Food and shops", "Apps and AI"];
 
 export type Project = {
   id: string;
@@ -30,7 +29,6 @@ export type Project = {
   code?: string;
   /** A design made for show, not commissioned work. */
   concept?: boolean;
-  featured?: boolean;
 };
 
 const gh = (repo: string) => `https://github.com/SHAH7766/${repo}`;
@@ -45,7 +43,6 @@ export const projects: Project[] = [
     live: "https://dental-website-zbpl.vercel.app",
     code: gh("Dental_Website"),
     concept: true,
-    featured: true,
   },
   {
     id: "proconnect",
@@ -55,7 +52,6 @@ export const projects: Project[] = [
     tech: ["React", "Node.js", "Express", "MongoDB"],
     live: "https://proconnect-snowy.vercel.app",
     code: gh("ProConnect_Deployed_Branch"),
-    featured: true,
   },
   {
     id: "navelle",
@@ -168,6 +164,32 @@ export const projects: Project[] = [
   },
 ];
 
+/** The projects shown on the home page, in order. Every point was checked against the real site or its code. */
+export const showcase: { id: string; points: string[] }[] = [
+  {
+    id: "momina",
+    points: ["Before and after pictures you can slide to compare", "An appointment form, plus WhatsApp chat", "Common questions answered before the first visit"],
+  },
+  {
+    id: "proconnect",
+    points: ["AI suggests the right professional for the job", "Booking, chat and notifications in one place", "Online payment through Safepay, then a review", "A separate dashboard for admins"],
+  },
+  {
+    id: "lasani",
+    points: ["A menu sorted by category", "A cart with a running total", "The finished order opens in WhatsApp, ready to send"],
+  },
+  {
+    id: "navelle",
+    points: ["Booking in four steps: service, stylist, time, details", "Bridal packages with clear prices", "Ten pages you can click through"],
+  },
+];
+
+/** Screens in the hero ring. The part before the dash is the project a click goes to. */
+export const ringIds = [
+  "momina", "proconnect", "lasani", "navelle", "momina-2", "proconnect-2", "lasani-2",
+  "navelle-2", "momina-3", "lasani-3", "proconnect-3", "navelle-3", "momina-4", "lasani-4",
+];
+
 export const moreProjects: { title: string; text: string; href?: string }[] = [
   { title: "Clinic token API", text: "Patient queue numbers for doctors, built with Node.js and PostgreSQL", href: gh("token_management") },
   { title: "Employee management API", text: "Node.js and PostgreSQL backend made to work with Oracle APEX", href: gh("PLIC-project") },
@@ -178,8 +200,6 @@ export const moreProjects: { title: string; text: string; href?: string }[] = [
   { title: "AI quiz generator", text: "Turns PDF study material into quizzes and emails them" },
   { title: "BuyNova", text: "Android shopping app screens in Kotlin", href: gh("Buy_Nova_Mobile_Dev") },
   { title: "Book store API", text: "Express and MongoDB backend with user accounts", href: gh("BookStore") },
-  { title: "University website", text: "React practice project with programs and faculty pages", href: gh("UMT") },
-  { title: "Travel website", text: "An early React project", href: gh("WT") },
 ];
 
 export const services = [

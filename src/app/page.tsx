@@ -1,22 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
+import Backdrop from "@/components/Backdrop";
+import Band from "@/components/Band";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import BorderGlow from "@/components/reactbits/BorderGlow";
+import GlareHover from "@/components/reactbits/GlareHover";
+import { LateBlur, LateCount } from "@/components/Late";
+import Magnet from "@/components/reactbits/Magnet";
+import ShinyText from "@/components/reactbits/ShinyText";
 import Ring from "@/components/Ring";
-import Scene from "@/components/Scene";
 import ServiceArt from "@/components/ServiceArt";
-import Tilt from "@/components/Tilt";
-import Work from "@/components/Work";
-import { education, experience, moreProjects, projects, services, site, skills, steps, whatsappLink } from "@/lib/data";
+import Showcase from "@/components/Showcase";
+import { education, experience, moreProjects, projects, ringIds, services, showcase, site, skills, steps, whatsappLink } from "@/lib/data";
 
-const demos = [
-  { id: "navelle", text: "Ten pages, with step by step booking" },
-  { id: "zaribelle", text: "One page, in English and Urdu" },
-  { id: "ivorelle", text: "Six pages, with a filterable service menu" },
-].map((d) => ({ ...projects.find((p) => p.id === d.id)!, text: d.text }));
+const stats = [
+  { to: projects.length + moreProjects.length, text: "websites, apps and APIs built" },
+  { to: showcase.length, text: "projects to open and try here" },
+  { to: 24, text: "hours at most until I reply" },
+];
 
-const ringIds = projects.map((p) => p.id);
+const bandRows = [services.map((s) => s.title), skills.slice(0, 2).flatMap((s) => s.items.split(", "))].map((row) => row.join(" / ") + " /");
 
 export default function Home() {
   return (
@@ -28,63 +33,28 @@ export default function Home() {
             <Ring ids={ringIds} />
             <div className="hero-copy wrap grid items-end gap-x-12 gap-y-4 pt-7 md:gap-y-6 md:pt-14 lg:grid-cols-12">
               <h1 className="text-[clamp(2.1rem,10.4vw,2.8rem)] md:text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.045em] lg:col-span-8">
-                I build websites that move businesses <span className="text-lime">forward.</span>
+                I build websites that move businesses <ShinyText color="#c6ff4d" shineColor="#ffffff" speed={1.8} trigger="view">forward.</ShinyText>
               </h1>
               <div className="lg:col-span-4">
                 <p className="max-w-md text-muted md:text-lg">
                   I am Shah Hussain, a freelance web developer in Lahore. I design and build fast, modern websites and web apps.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3 md:mt-6">
-                  <a href="#work" className="btn btn-lime">See my work</a>
-                  <a href="#contact" className="btn btn-line">Start a project</a>
+                  <Magnet padding={50} magnetStrength={4} maxOffset={12}><a href="#work" className="btn btn-lime">See my work</a></Magnet>
+                  <Magnet padding={50} magnetStrength={4} maxOffset={12}><a href="#contact" className="btn btn-line">Start a project</a></Magnet>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
+        <Band rows={bandRows} />
+
         <section id="work" className="wrap py-20 md:py-28">
-          <h2 className="h2">All my work, in one place.</h2>
-          <p className="mt-5 max-w-2xl text-lg text-muted">
-            Websites, online shops, apps and AI tools. Those marked Concept are my own designs, not commissioned work. Some use made-up names.
-          </p>
-          <Work />
-
-          <h3 className="mt-24 text-3xl font-semibold tracking-tight">More builds</h3>
-          <ul className="mt-6 grid border-t border-line md:grid-cols-2 md:gap-x-12">
-            {moreProjects.map((p) => (
-              <li key={p.title} className="border-b border-line py-5">
-                {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer" className="link inline-block py-1 text-lg font-medium">{p.title}</a> : <span className="text-lg font-medium">{p.title}</span>}
-                <p className="mt-1 text-muted">{p.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="overflow-clip bg-text text-bg">
-          <div className="wrap grid items-center gap-x-12 gap-y-6 pt-20 md:pt-28 lg:grid-cols-[1fr_1.1fr] lg:py-20">
-            <div>
-              <h2 className="h2">Walk through a whole website.</h2>
-              <p className="mt-5 max-w-md text-lg">Three salon designs you can open and click through, from the first page to the booking form. The salon names are made up.</p>
-              <ul className="mt-8 border-t border-bg/25">
-                {demos.map((d) => (
-                  <li key={d.id}>
-                    <a href={d.live} target="_blank" rel="noopener noreferrer" className="demo-row">
-                      <span><span className="block font-display text-2xl font-semibold tracking-tight">{d.title}</span><span className="block">{d.text}</span></span>
-                      <span className="demo-go">Open</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Scene className="fan">
-              {["zaribelle", "navelle", "ivorelle"].map((id, i) => (
-                <div key={id} className="phone" style={{ "--k": i - 1 } as React.CSSProperties}>
-                  <div className="screen"><Image src={`/phone/${id}.webp`} alt="" width={468} height={1980} sizes="15rem" /></div>
-                </div>
-              ))}
-            </Scene>
-          </div>
+          <h2 className="h2">Four projects, up close.</h2>
+          <p className="mt-5 max-w-2xl text-lg text-muted">A clinic, a marketplace app, a restaurant and a salon. Open any of them and click around.</p>
+          <Showcase />
+          <p className="mt-12 text-lg text-muted">Want to see more? <a className="link inline-block py-1 text-text" href={site.github} target="_blank" rel="noopener noreferrer">The rest of my work is on GitHub</a></p>
         </section>
 
         <section id="services" className="wrap py-20 md:py-28">
@@ -107,18 +77,22 @@ export default function Home() {
               { href: "/salons", title: "Do you run a salon?", text: "See salon designs and how WhatsApp booking works.", img: "zaribelle" },
               { href: "/clinics", title: "Do you run a dental clinic?", text: "See how patients can find you and ask for an appointment.", img: "momina" },
             ].map((x) => (
-              <Link key={x.href} href={x.href} className="door group">
+              <GlareHover key={x.href} width="100%" borderRadius="1.75rem" glareColor="#c6ff4d" glareOpacity={0.3} transitionDuration={900}>
+              <Link href={x.href} className="door group h-full w-full">
                 <span className="door-copy">
                   <span className="font-display text-[clamp(1.6rem,2.6vw,2.3rem)] font-semibold leading-tight tracking-tight">{x.title}</span>
                   <span className="mt-2 block text-lg text-muted">{x.text}</span>
                 </span>
                 <Image src={`/phone/${x.img}.webp`} alt="" width={468} height={1980} sizes="12rem" className="door-phone" />
               </Link>
+              </GlareHover>
             ))}
           </div>
         </section>
 
-        <section className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
+        <section className="relative isolate overflow-clip">
+          <Backdrop kind="hills" />
+          <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
           <h2 className="h2 lg:col-span-5">How a project runs.</h2>
           <ol className="lg:col-span-7">
             {steps.map((s, i) => (
@@ -131,28 +105,34 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          </div>
         </section>
 
         <section id="about" className="wrap py-20 md:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="w-full max-w-md lg:col-span-5 lg:max-w-none">
-              <Tilt className="pop">
-                <div className="pop-room"><Image src="/portrait-room.webp" alt="" fill sizes="(min-width: 1024px) 40vw, 28rem" /></div>
-                <Image src="/portrait-cut.webp" alt="Shah Hussain, wearing glasses and a dark blazer" width={1000} height={914} sizes="(min-width: 1024px) 40vw, 28rem" className="pop-me" />
-              </Tilt>
-            </div>
-            <div className="lg:col-span-7">
-              <h2 className="h2">Development is more than just writing code.</h2>
-              <div className="mt-7 max-w-prose space-y-4 text-lg text-muted">
-                <p>I work with businesses, startups and entrepreneurs to turn their ideas into professional websites.</p>
-                <p>Whether you need a site built from scratch or an old one made modern, I handle it from design to launch. I also build full web applications and AI tools.</p>
-              </div>
-              <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn btn-line mt-8">View my resume (PDF)</a>
-            </div>
+          <div className="hello">
+            <h2 className="hello-title">Hi, I&apos;m Shah</h2>
+            <Magnet padding={160} magnetStrength={18} maxOffset={14} wrapperClassName="hello-me">
+              <Image src="/portrait-cut.webp" alt="Shah Hussain, wearing glasses and a dark blazer" width={1000} height={914} sizes="(min-width: 1024px) 40rem, 92vw" />
+            </Magnet>
+            <p className="hello-text text-lg text-muted">Freelance web developer in Lahore, working with clients anywhere.</p>
+            <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn btn-lime hello-btn">View my resume (PDF)</a>
           </div>
 
-          <div className="mt-24 grid gap-16 lg:grid-cols-2">
-            <div>
+          <div className="bento">
+            <div className="bento-card lg:col-span-8">
+              <h3 className="text-[clamp(1.8rem,3.4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.03em]">Development is more than just writing code.</h3>
+              <div className="mt-6 max-w-prose space-y-4 text-lg text-muted">
+                <LateBlur text="I work with businesses, startups and entrepreneurs to turn their ideas into professional websites." className="text-xl text-text" />
+                <p>Whether you need a site built from scratch or an old one made modern, I handle it from design to launch. I also build full web applications and AI tools.</p>
+              </div>
+            </div>
+            {stats.map((s, i) => (
+              <div key={s.text} className={`bento-card bento-stat lg:col-span-4 ${i === 0 ? "bento-lime" : ""}`}>
+                <LateCount to={s.to} className="font-display text-7xl font-semibold tracking-tight" />
+                <span className="text-lg">{s.text}</span>
+              </div>
+            ))}
+            <div className="bento-card lg:col-span-8 lg:col-start-1 lg:row-start-2 lg:row-span-2">
               <h3 className="text-3xl font-semibold tracking-tight">Experience</h3>
               {experience.map((e) => (
                 <div key={e.company} className="mt-6 border-t border-line pt-5">
@@ -162,31 +142,45 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div>
+            <div className="bento-card lg:col-span-12">
               <h3 className="text-3xl font-semibold tracking-tight">Education and certificates</h3>
-              {education.map((e) => (
-                <div key={e.title} className="mt-6 flex justify-between gap-6 border-t border-line pt-5">
-                  <div><h4 className="text-xl font-medium">{e.title}</h4><p className="mt-1 text-muted">{e.place}</p></div>
-                  <span className="text-muted">{e.year}</span>
-                </div>
-              ))}
+              <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+                {education.map((e) => (
+                  <li key={e.title} className="border-t border-line pt-5">
+                    <span className="text-lime">{e.year}</span>
+                    <h4 className="mt-1 text-xl font-medium">{e.title}</h4>
+                    <p className="mt-1 text-muted">{e.place}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-
-          <h3 className="mt-24 text-3xl font-semibold tracking-tight">What I work with</h3>
-          <dl className="mt-6 border-t border-line">
-            {skills.map((s) => (
-              <div key={s.title} className="grid gap-1 border-b border-line py-5 md:grid-cols-[16rem_1fr]">
-                <dt className="text-lg font-medium">{s.title}</dt>
-                <dd className="text-lg text-muted">{s.items}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
-        <section id="contact" className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
+        <section className="relative isolate overflow-clip">
+          <Backdrop kind="dots" />
+          <div className="wrap py-20 md:py-28">
+            <h2 className="h2">What I work with.</h2>
+            <ul className="skills mt-12">
+              {skills.map((s) => (
+                <li key={s.title}>
+                  <BorderGlow className="h-full" backgroundColor="#111615" glowColor="77 100 65" colors={["#c6ff4d", "#f5f7f2", "#7fae2a"]} borderRadius={24} glowRadius={32} glowIntensity={0.8} fillOpacity={0.3}>
+                    <div className="p-7 md:p-8">
+                      <h3 className="text-2xl font-semibold tracking-tight">{s.title}</h3>
+                      <p className="mt-3 text-lg text-muted">{s.items}</p>
+                    </div>
+                  </BorderGlow>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="contact" className="relative isolate overflow-clip">
+          <Backdrop kind="rays" />
+          <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="h2">Need a website? <span className="text-lime">Let&apos;s build it.</span></h2>
+            <h2 className="h2">Need a website? <ShinyText color="#c6ff4d" shineColor="#ffffff" speed={1.8} trigger="view">Let&apos;s build it.</ShinyText></h2>
             <p className="mt-6 max-w-md text-lg text-muted">Tell me about your idea or your business. I reply within 24 hours.</p>
             <ul className="mt-8 space-y-2 text-lg">
               <li><a className="link inline-block py-1" href={whatsappLink("Hi Shah, I would like to talk about a website.")} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone}</a></li>
@@ -196,6 +190,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="lg:col-span-7"><ContactForm /></div>
+          </div>
         </section>
       </main>
       <Footer />

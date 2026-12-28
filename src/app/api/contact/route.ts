@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 
-const SHEET_URL =
-  process.env.GOOGLE_SHEET_WEB_APP_URL ||
-  "https://script.google.com/macros/s/AKfycby1q8Ldmg5VKnJOLhpxnSmTalzki2-OTRMmDYi5oUK15QzkQf3JD2LEZGTXYvebw24/exec";
+// The web address of scripts/contact-sheet.gs once it is deployed. Set it in Vercel.
+const SHEET_URL = process.env.GOOGLE_SHEET_WEB_APP_URL;
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 
@@ -27,6 +26,7 @@ export async function POST(request: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please check your email address.", 400);
 
   try {
+    if (!SHEET_URL) throw new Error("GOOGLE_SHEET_WEB_APP_URL is not set");
     const res = await fetch(SHEET_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -42,6 +42,9 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) throw new Error(`Sheet responded with ${res.status}`);
+    // Google answers 200 even when the script fails, so wait for the script's own "ok".
+    const saved = await res.json().catch(() => null);
+    if (saved?.ok !== true) throw new Error("The sheet script did not confirm the message was saved");
   } catch (err) {
     console.error("Contact form delivery failed:", err);
     return fail("Your message was not sent. Please try again or use WhatsApp.", 502);
