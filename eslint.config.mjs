@@ -5,6 +5,8 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  // Copied from reactbits.dev, whose code does not follow these two stricter React rules.
+  { files: ["src/components/reactbits/**"], rules: { "react-hooks/refs": "off", "react-hooks/set-state-in-effect": "off" } },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

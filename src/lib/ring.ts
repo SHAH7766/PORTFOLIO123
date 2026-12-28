@@ -314,7 +314,7 @@ export async function mountRing(el: HTMLElement, ids: string[]) {
     aim(e);
     const id = pick();
     if (!id) return;
-    const card = document.getElementById(id);
+    const card = document.getElementById(id.split("-")[0]);
     const to = card?.offsetParent ? card : document.getElementById("work");
     to?.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: to === card ? "center" : "start" });
   };

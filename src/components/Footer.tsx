@@ -3,7 +3,7 @@ import { site } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="overflow-clip border-t border-line">
       <div className="wrap flex flex-wrap justify-between gap-x-10 gap-y-4 py-8 text-muted">
         <p>© 2026 {site.name}. Lahore, Pakistan.</p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-2">
@@ -13,6 +13,7 @@ export default function Footer() {
           <a href="#main" className="link py-1">Back to top</a>
         </nav>
       </div>
+      <p aria-hidden="true" className="big-name">{site.name}</p>
     </footer>
   );
 }

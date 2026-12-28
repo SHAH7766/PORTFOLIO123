@@ -72,6 +72,7 @@ button:not(:disabled) { cursor: pointer; }
 .ring-still img { width: 100%; }
 .ring[data-flat] .ring-still { display: block; }
 .hero:has([data-flat]) { height: auto; }
+@media (max-width: 767px) { .hero { height: auto; } .stage { position: relative; top: 0; } .ring { cursor: auto; } .ring canvas { display: none; } .ring-still { display: block; } }
 @media (prefers-reduced-motion: reduce) { .hero { height: auto; } .stage { position: relative; top: 0; } }
 /* Only for phones held sideways and very short windows. Upright phones must not depend on
    screen height, because it changes while scrolling when the address bar hides. */
@@ -89,24 +90,83 @@ button:not(:disabled) { cursor: pointer; }
 /* Moving scenes rest while they are off screen, so scrolling stays smooth. */
 .scene:not([data-on]) *, .scene:not([data-on]) { animation-play-state: paused !important; }
 
-/* Projects: a grid on wide screens, a row to swipe on phones */
-@media (max-width: 767px) {
-  .reel { position: relative; display: flex; gap: 1rem; margin-inline: -1.25rem; padding-inline: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
-  .reel::-webkit-scrollbar { display: none; }
-  .reel > article { flex: 0 0 min(84%, 24rem); scroll-snap-align: start; }
+/* Projects: one large panel each, in that project's own colours */
+.cases { display: grid; gap: 1.5rem; margin-top: 3rem; }
+.case { position: relative; isolation: isolate; display: grid; align-items: center; gap: 2.5rem; overflow: clip; scroll-margin-top: 5.5rem; border-radius: clamp(1.5rem, 3vw, 2.5rem); padding: clamp(1.5rem, 4.5vw, 4.5rem); background: radial-gradient(60% 80% at 85% 100%, var(--glow), transparent), var(--paper); color: var(--ink); }
+.case-momina { --paper: #dcf3ec; --glow: #8fdcc6; --ink: #07251d; }
+.case-proconnect { --paper: #1a43b8; --glow: #2f6bff; --ink: #ffffff; }
+.case-lasani { --paper: #111b36; --glow: #7a3213; --ink: #ffffff; }
+.case-navelle { --paper: #4a1420; --glow: #7d5a1c; --ink: #fff4df; }
+.case-points { margin-top: 1.75rem; max-width: 28rem; }
+.case-points li { border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); padding-block: 0.7rem; }
+.case-tech { margin-top: 0.6rem; font-size: 0.95rem; }
+.case-btn { background: var(--ink); color: var(--paper); }
+.case-btn:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+.case-btn-line { border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent); }
+.case-btn-line:hover { background: var(--ink); color: var(--paper); }
+.case-scene { position: relative; min-width: 0; }
+@media (min-width: 900px) {
+  .case { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); min-height: 40rem; }
+  .case:nth-child(even) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+  .case:nth-child(even) .case-copy { order: 2; }
 }
+
+/* A window or phone showing a whole page. The picture travels from top to bottom while it crosses the screen. */
+.tour { position: relative; overflow: clip; container-type: size; view-timeline-name: --tour; }
+.tour img { display: block; width: 100%; height: auto; }
+.browser { overflow: clip; border-radius: 1rem; background: #fff; box-shadow: 0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.5); }
+.browser-bar { display: flex; gap: 0.4rem; padding: 0.7rem 0.9rem; background: #1b211e; }
+.browser-bar i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #56635c; }
+.browser .tour { aspect-ratio: 16 / 11; }
+.pocket { border-radius: 1.6rem; padding: 0.4rem; background: #0b0e0d; box-shadow: 0 2rem 4rem -1rem rgb(0 0 0 / 0.6); }
+.pocket .tour { border-radius: 1.25rem; aspect-ratio: 9 / 18.5; }
+.case-momina .case-scene, .case-lasani .case-scene { padding-bottom: 3.5rem; }
+.case-momina .pocket { position: absolute; right: -0.5rem; bottom: 0; width: clamp(6.5rem, 25%, 11rem); }
+.pile { position: relative; width: 86%; margin: 5.5rem 0 1rem auto; aspect-ratio: 16 / 10; }
+.pile > img { width: 100%; height: 100%; object-fit: cover; border-radius: 1.1rem; }
+.case-navelle .case-scene { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: clamp(0.5rem, 1.6vw, 1.4rem); }
+.case-navelle .pocket:nth-child(odd) { margin-top: 3.5rem; }
+@media (max-width: 599px) {
+  .pocket { border-radius: 1.1rem; padding: 0.25rem; } .pocket .tour { border-radius: 0.9rem; }
+  .case-lasani .case-scene { padding-bottom: 7rem; }
+  .pile { width: 72%; }
+}
+
+.order { position: absolute; right: -0.5rem; bottom: 0; width: min(17rem, 72%); overflow: clip; border-radius: 1.25rem; background: #e9e4da; color: #0b1512; box-shadow: 0 2rem 4rem -1rem rgb(0 0 0 / 0.7); }
+.order-top { background: #0b5c4b; color: #fff; padding: 0.7rem 1rem; font-weight: 600; }
+.order-body { display: grid; justify-items: end; gap: 0.45rem; padding: 0.9rem; }
+.order-line { border-radius: 0.8rem 0.2rem 0.8rem 0.8rem; background: #d4f8c4; padding: 0.45rem 0.75rem; }
+@media (max-width: 599px) { .order { width: 13.5rem; } .order-top, .order-line { font-size: 0.85rem; } .order-top { padding-block: 0.45rem; } .order-body { padding: 0.6rem; gap: 0.35rem; } }
 
 /* Project screenshots */
 .shot { overflow: hidden; border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-surface); }
 .shot img { display: block; width: 100%; height: auto; }
 
-/* Portrait: the room sits in a frame, the person stands in front and rises above it */
-.pop { aspect-ratio: 1000 / 914; }
-.pop-room { position: absolute; inset: 15% 0 0; overflow: hidden; border-radius: 1.75rem; border: 1px solid var(--color-line); background: var(--color-surface); box-shadow: 0 0 5rem rgb(198 255 77 / 0.16); }
-.pop-room img { object-fit: cover; object-position: 50% 100%; transform: scale(1.06); }
-.pop-me { position: relative; display: block; width: 100%; height: auto; border-radius: 0 0 1.75rem 1.75rem; transform: translateZ(44px) scale(0.96); }
-.lean .pop { transform-style: preserve-3d; box-shadow: none; }
-.lean .pop::after { content: none; }
+/* About: a giant greeting with the portrait standing in front of it */
+.hello { position: relative; display: grid; justify-items: center; border-bottom: 1px solid var(--color-line); }
+.hello::before { content: ""; position: absolute; inset: 20% 0 0; z-index: -1; background: radial-gradient(45% 60% at 50% 100%, rgb(198 255 77 / 0.22), transparent); }
+.hello-title { font-size: clamp(3rem, 18.2vw, 15.6rem); line-height: 0.95; font-weight: 700; letter-spacing: -0.06em; white-space: nowrap; color: transparent; background: linear-gradient(var(--color-text) 35%, #76817a) text; padding-inline: 0.06em; }
+.hello-me { width: min(100%, 40rem); margin-top: clamp(-4.2rem, -4.8vw, -1.1rem); }
+.hello-me img { display: block; width: 100%; height: auto; }
+@media (max-width: 1023px) { .hello-me img { mask-image: linear-gradient(#000 78%, transparent); } }
+.hello-text { max-width: 26rem; padding-top: 1.5rem; text-align: center; }
+.hello-btn { margin-block: 1.25rem 2rem; }
+@media (min-width: 1024px) {
+  .hello-text { position: absolute; left: 0; bottom: 2.5rem; max-width: 15rem; padding: 0; text-align: start; }
+  .hello-btn { position: absolute; right: 0; bottom: 2.5rem; margin: 0; }
+}
+
+/* About: cards of different sizes */
+.bento { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 640px) and (max-width: 1023px) { .bento { grid-template-columns: repeat(3, 1fr); } .bento > :not(.bento-stat) { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { .bento { grid-template-columns: repeat(12, 1fr); } }
+.bento-card { border-radius: 1.75rem; border: 1px solid var(--color-line); background: var(--color-surface); padding: clamp(1.5rem, 3vw, 2.5rem); }
+.bento-stat { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.bento-stat > :first-child { color: var(--color-lime); line-height: 1; }
+.bento-lime { background: var(--color-lime); border-color: var(--color-lime); color: var(--color-bg); }
+.bento-lime > :first-child { color: inherit; }
+
+.big-name { margin-bottom: -0.2em; text-align: center; font-family: var(--font-display); font-size: 15.6vw; line-height: 0.95; font-weight: 700; letter-spacing: -0.06em; white-space: nowrap; color: transparent; background: linear-gradient(#3b4740, var(--color-bg) 88%) text; user-select: none; }
 
 /* Services: panels that stack on top of each other */
 .deck { display: grid; gap: 1.5rem; view-timeline-name: --deck; }
@@ -145,10 +205,23 @@ button:not(:disabled) { cursor: pointer; }
 .fan-one .phone { --pose: translateX(-66%) translateZ(4rem) rotateY(16deg) rotateZ(-3deg); }
 .slab { position: absolute; top: 14%; left: 14%; width: 100%; border-radius: 1rem; overflow: hidden; border: 0.5rem solid var(--color-bg); transform: rotateY(-26deg) rotateX(7deg) rotateZ(2deg); box-shadow: 2rem 3rem 5rem rgb(8 10 10 / 0.35); }
 
-.demo-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; border-bottom: 1px solid rgb(8 10 10 / 0.25); transition: padding 0.35s var(--ease-out-soft); }
-.demo-go { flex: none; border-radius: 999px; background: var(--color-bg); color: var(--color-text); padding: 0.6rem 1.3rem; font-weight: 600; transition: background-color 0.25s, color 0.25s; }
-.demo-row:hover { padding-inline-start: 0.75rem; }
-.demo-row:hover .demo-go { background: var(--color-lime); color: var(--color-bg); }
+/* React Bits effects: the moving band, the spotlight cards and the light behind the contact form */
+.band { overflow: clip; border-block: 1px solid var(--color-line); padding-block: 1.5rem; min-height: calc(2 * clamp(2.2rem, 6vw, 5rem) + 5rem + 2px); }
+.spot { --spotlight-card-surface: var(--color-surface) !important; --spotlight-card-border: var(--color-line) !important; --spotlight-card-shadow: none !important; padding: 1.5rem; border-radius: 1.25rem; }
+.backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.backdrop-rays { opacity: 0.48; mask-image: linear-gradient(transparent, #000 12%, #000 60%, transparent); }
+/* The hills stay faint wherever the steps are, so their lines never fight with the text. */
+.backdrop-hills { opacity: 0.2; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+@media (min-width: 1024px) { .backdrop-hills { opacity: 1; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent), linear-gradient(90deg, #000 28%, rgb(0 0 0 / 0.22) 44%); mask-composite: intersect; } }
+.backdrop-dots { mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+@media (max-width: 767px) {
+  .backdrop-rays { opacity: 1; background: radial-gradient(130% 24rem at 20% 9rem, rgb(198 255 77 / 0.2), transparent); }
+  .backdrop-hills[data-near] { background: url("/backdrop/hills-phone.webp") 50% 60% / cover no-repeat; }
+  .backdrop-dots { background: radial-gradient(circle, rgb(198 255 77 / 0.3) 1.4px, transparent 1.9px) 0 0 / 18px 18px; }
+}
+.skills { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .skills { grid-template-columns: repeat(6, 1fr); } .skills > li { grid-column: span 3; } .skills > li:last-child { grid-column: span 6; } }
+@media (min-width: 1024px) { .skills > li:nth-child(-n+3) { grid-column: span 2; } .skills > li:last-child { grid-column: span 3; } }
 
 .chat-scene { perspective: 1200px; display: grid; place-items: center; }
 .chat { width: min(100%, 25rem); border-radius: 1.6rem; overflow: hidden; background: #e9e4da; color: var(--color-bg); transform: rotateY(-16deg) rotateX(7deg); box-shadow: 1.5rem 2.5rem 4rem rgb(0 0 0 / 0.5); transition: transform 0.8s var(--ease-out-soft); }
@@ -200,11 +273,25 @@ button:not(:disabled) { cursor: pointer; }
 
   /* Scroll effects run in CSS, so content stays visible where unsupported. */
   @supports (animation-timeline: view()) {
+    .hello-me img { animation: step-in linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .big-name { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .rise, .h2 { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
     @media (min-width: 768px) { .tilt { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; } }
     .deck > li .deck-card { animation: settle linear both; animation-timeline: --deck; animation-range: exit-crossing calc(var(--i) * 22%) exit-crossing calc(var(--i) * 22% + 30%); }
     .deck > li:last-child .deck-card { animation: none; }
+    .tour img { animation: tour linear both; animation-timeline: --tour; animation-range: cover 28% cover 88%; }
+    .case { animation: case-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .case-momina .pocket, .order { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% entry 110%; }
+    .case-navelle .pocket:nth-child(odd) { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% entry 110%; }
   }
+  .order-line { opacity: 0; transform: translateY(0.8rem) scale(0.92); transition: opacity 0.4s, transform 0.5s var(--ease-out-soft); }
+  .case-scene[data-on] .order-line { opacity: 1; transform: none; transition-delay: 0.9s; }
+  .case-scene[data-on] .order-line:nth-child(2) { transition-delay: 1.5s; }
+  .case-scene[data-on] .order-line:nth-child(3) { transition-delay: 2.1s; }
+  @keyframes tour { from { transform: none; } to { transform: translateY(calc(-100% + 100cqh)); } }
+  @keyframes case-in { from { transform: translateY(4rem) scale(0.93); } to { transform: none; } }
+  @keyframes drift { from { transform: translateY(5rem); } to { transform: none; } }
+  @keyframes step-in { from { transform: translateY(18%) scale(0.92); } to { transform: none; } }
   @keyframes rise { from { transform: translateY(2.5rem); } to { transform: none; } }
   @keyframes settle { to { transform: perspective(1400px) scale(0.93) rotateX(5deg); } }
   @keyframes tilt { from { transform: translateY(3rem) scale(0.92); } to { transform: none; } }
