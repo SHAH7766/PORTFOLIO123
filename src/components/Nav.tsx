@@ -21,7 +21,7 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/95">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div className="wrap flex h-18 items-center justify-between gap-6">
         <a href="#main" onClick={() => setOpen(false)} className="font-display text-xl font-semibold tracking-tight">{site.name}</a>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">

@@ -18,7 +18,9 @@ html {
   color-scheme: dark;
   scrollbar-color: #3a453f var(--color-bg);
 }
-body { font-family: var(--font-sans); overflow-x: clip; }
+html, body { overflow-x: clip; }
+body { font-family: var(--font-sans); }
+main { overflow-x: clip; }
 section[id], article[id] { scroll-margin-top: 6rem; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -49,29 +51,92 @@ button:not(:disabled) { cursor: pointer; }
 .field::placeholder { color: #8b9690; }
 }
 
-/* Hero ring: a still picture first, the live 3D fades in over it. */
-.ring { position: relative; height: clamp(18rem, 50svh, 36rem); touch-action: pan-y; cursor: grab; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
-@media (max-width: 767px) { .ring { height: 19rem; } }
+/* Hero: the stage stays pinned while the ring opens into a wall of sites. */
+.hero { height: 230svh; }
+.stage { position: sticky; top: 4.5rem; height: calc(100svh - 4.5rem); min-height: 34rem; overflow: clip; }
+.hero-copy { position: relative; pointer-events: none; opacity: calc(1 - var(--p, 0) * 4); transform: translateY(calc(var(--p, 0) * -9rem)); }
+.hero-copy a { pointer-events: auto; }
+.hero[data-away] .hero-copy { visibility: hidden; }
+.ring { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
 .ring:active { cursor: grabbing; }
-.ring img, .ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ring img { object-fit: cover; transition: opacity 0.6s; }
-.ring canvas { opacity: 0; transition: opacity 0.6s; }
+.ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s; }
 .ring[data-ready] canvas { opacity: 1; }
-.ring[data-ready] img { opacity: 0; }
+.ring-still { display: none; position: absolute; inset: auto 0 0; }
+.ring-still img { width: 100%; }
+.ring[data-flat] .ring-still { display: block; }
+.hero:has([data-flat]) { height: auto; }
+@media (prefers-reduced-motion: reduce) { .hero { height: auto; } .stage { position: relative; top: 0; } }
+@media (max-height: 640px) { .hero { height: auto; } .stage { position: relative; top: 0; height: 42rem; } }
 
+/* Cards that lean toward the mouse */
+.lean { perspective: 1100px; }
+.lean-face { position: relative; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.45s var(--ease-out-soft), box-shadow 0.45s; }
+.lean-face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.28), transparent 55%); }
+.lean:hover .lean-face { box-shadow: 0 2.2rem 4rem -1.5rem rgb(198 255 77 / 0.28); }
+.lean:hover .lean-face::after { opacity: 1; }
+
+/* Project screenshots */
 .shot { overflow: hidden; border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-surface); }
-.shot img { width: 100%; height: auto; display: block; }
+.shot img { display: block; width: 100%; height: auto; }
+
+/* Services: panels that stack on top of each other */
+.deck { display: grid; gap: 1.5rem; view-timeline-name: --deck; }
+.deck-card { display: grid; align-items: center; gap: 2rem; border-radius: 1.75rem; padding: clamp(1.5rem, 4vw, 4rem); overflow: clip; transform-origin: 50% 0; }
+@media (min-width: 900px) { .deck-card { grid-template-columns: 1fr 1.1fr; min-height: 30rem; } }
+@media (min-height: 720px) { .deck > li { position: sticky; top: calc(5.75rem + var(--i) * 0.9rem); } }
+
+.art { display: grid; place-items: center; height: clamp(15rem, 34vw, 23rem); perspective: 1200px; }
+.art > *, .art > * > * { transform-style: preserve-3d; }
+.art img { display: block; width: 100%; height: auto; border-radius: 0.6rem; }
+.layers { position: relative; width: min(66%, 20rem); aspect-ratio: 1.6; transform: rotateX(52deg) rotateZ(-32deg); }
+.layers > div { position: absolute; inset: 0; border-radius: 0.6rem; transform: translateZ(calc(var(--z) * var(--gap, 4.2rem))); }
+.layers > :nth-child(1) { --z: -1; } .layers > :nth-child(2) { --z: 0; } .layers > :nth-child(3) { --z: 1; }
+.layers > :nth-child(3) img { box-shadow: 0 1rem 2rem rgb(8 10 10 / 0.35); }
+.wire { border: 2px solid var(--color-bg); display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; padding: 0.8rem; }
+.wire i { border: 2px solid var(--color-bg); border-radius: 0.3rem; }
+.blocks { background: rgb(8 10 10 / 0.88); display: grid; grid-template-columns: 2fr 1fr; gap: 0.6rem; padding: 0.8rem; }
+.blocks i { background: var(--color-lime); border-radius: 0.3rem; } .blocks i:first-child { grid-row: span 2; } .blocks i:last-child { background: var(--color-text); }
+.prism { --w: min(46vw, 19rem); position: relative; width: var(--w); aspect-ratio: 1.6; transform: rotateX(-14deg) rotateY(-32deg); }
+.prism > div { position: absolute; inset: 0; transform: rotateY(calc(var(--n) * 90deg)) translateZ(calc(var(--w) / 2 + 0.25rem)); }
+.prism > :nth-child(1) { --n: 0; } .prism > :nth-child(2) { --n: 1; } .prism > :nth-child(3) { --n: 2; } .prism > :nth-child(4) { --n: 3; }
+.flip { position: relative; width: min(84%, 25rem); aspect-ratio: 1.6; transform: rotateX(10deg) rotateY(150deg); }
+.flip > div { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 0.6rem; box-shadow: 0 1.5rem 3rem rgb(8 10 10 / 0.35); }
+.flip .after { transform: rotateY(180deg); }
+.before { background: #d9d4c4; padding: 1.2rem; display: grid; align-content: start; gap: 0.7rem; }
+.before b { height: 2rem; background: #7d8aa3; } .before i { height: 0.55rem; background: #aaa593; } .before i:nth-child(even) { width: 70%; }
+.phone { width: 11rem; height: 21rem; max-height: 100%; border-radius: 1.9rem; padding: 0.45rem; background: var(--color-bg); transform: rotateX(14deg) rotateY(-28deg) rotateZ(6deg); box-shadow: 1px 1px 0 #2b3430, 2px 2px 0 #2b3430, 4px 4px 0 #2b3430, 6px 6px 0 #1b211e, 2.2rem 2.6rem 3.5rem rgb(8 10 10 / 0.4); }
+.screen { height: 100%; border-radius: 1.5rem; overflow: hidden; }
+.screen img { border-radius: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .shot img { transition: transform 0.9s var(--ease-out-soft); }
-  a:hover > .shot img, a:focus-visible > .shot img { transform: scale(1.035); }
+  .hero-copy h1, .hero-copy p, .hero-copy .btn { animation: arrive 1s var(--ease-out-soft) backwards; }
+  .hero-copy p { animation-delay: 0.12s; } .hero-copy .btn { animation-delay: 0.22s; }
+  @keyframes arrive { from { transform: perspective(900px) translateY(2.5rem) rotateX(-28deg); } }
+
+  .layers { animation: float 7s ease-in-out infinite alternate; }
+  .layers > div { animation: spread 3.5s ease-in-out infinite alternate; }
+  .prism { animation: prism 14s linear infinite; }
+  .flip { animation: flip 7s var(--ease-out-soft) infinite; }
+  .phone { animation: sway 6s ease-in-out infinite alternate; }
+  .screen img { animation: page 12s ease-in-out infinite alternate; }
+  @keyframes float { from { transform: rotateX(56deg) rotateZ(-40deg); } to { transform: rotateX(48deg) rotateZ(-24deg); } }
+  @keyframes spread { from { transform: translateZ(calc(var(--z) * 2.2rem)); } to { transform: translateZ(calc(var(--z) * 5rem)); } }
+  @keyframes prism { from { transform: rotateX(-14deg) rotateY(0deg); } to { transform: rotateX(-14deg) rotateY(-360deg); } }
+  @keyframes flip { 0%, 28% { transform: rotateX(10deg) rotateY(-18deg); } 50%, 86% { transform: rotateX(10deg) rotateY(162deg); } 100% { transform: rotateX(10deg) rotateY(342deg); } }
+  @keyframes sway { from { transform: rotateX(16deg) rotateY(-34deg) rotateZ(7deg); } to { transform: rotateX(8deg) rotateY(24deg) rotateZ(-3deg); } }
+  @keyframes page { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(-52%); } }
 
   /* Scroll effects run in CSS, so content stays visible where unsupported. */
   @supports (animation-timeline: view()) {
     .tilt { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 100%; }
+    .rise, .h2:not(.fill) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; transform-origin: 0 100%; }
+    .deck > li .deck-card { animation: settle linear both; animation-timeline: --deck; animation-range: exit-crossing calc(var(--i) * 22%) exit-crossing calc(var(--i) * 22% + 30%); }
+    .deck > li:last-child .deck-card { animation: none; }
     .fill { animation: fill linear both; animation-timeline: view(); animation-range: cover 15% cover 45%; }
   }
-  @keyframes tilt { from { transform: perspective(1400px) rotateX(-16deg) scale(0.94); } to { transform: perspective(1400px) rotateX(0) scale(1); } }
+  @keyframes rise { from { transform: perspective(900px) translateY(3rem) rotateX(-35deg); } to { transform: none; } }
+  @keyframes settle { to { transform: perspective(1400px) scale(0.93) rotateX(5deg); } }
+  @keyframes tilt { from { transform: perspective(1400px) rotateX(-26deg) scale(0.9); } to { transform: perspective(1400px) rotateX(0) scale(1); } }
   @keyframes fill { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
 }
 .fill { background: linear-gradient(var(--color-text), var(--color-text)) no-repeat 0 0 / 100% 100%, #56635c; -webkit-background-clip: text; background-clip: text; color: transparent; }

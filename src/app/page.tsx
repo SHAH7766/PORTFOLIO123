@@ -2,6 +2,8 @@ import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import Nav from "@/components/Nav";
 import Ring from "@/components/Ring";
+import ServiceArt from "@/components/ServiceArt";
+import Tilt from "@/components/Tilt";
 import Work from "@/components/Work";
 import { education, experience, moreProjects, projects, services, site, skills, steps, whatsappLink } from "@/lib/data";
 
@@ -12,22 +14,24 @@ export default function Home() {
     <>
       <Nav />
       <main id="main">
-        <section className="overflow-clip pb-10 pt-10 md:pt-14">
-          <div className="wrap grid items-end gap-x-12 gap-y-6 lg:grid-cols-12">
-            <h1 className="text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.045em] lg:col-span-8">
-              I build websites that move businesses <span className="text-lime">forward.</span>
-            </h1>
-            <div className="lg:col-span-4">
-              <p className="max-w-md text-lg text-muted">
-                I am Shah Hussain, a freelance web developer in Lahore. I design and build fast, modern websites and web apps.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a href="#work" className="btn btn-lime">See my work</a>
-                <a href="#contact" className="btn btn-line">Start a project</a>
+        <section data-hero className="hero">
+          <div className="stage">
+            <Ring ids={ringIds} />
+            <div className="hero-copy wrap grid items-end gap-x-12 gap-y-6 pt-10 md:pt-14 lg:grid-cols-12">
+              <h1 className="text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.045em] lg:col-span-8">
+                I build websites that move businesses <span className="text-lime">forward.</span>
+              </h1>
+              <div className="lg:col-span-4">
+                <p className="max-w-md text-lg text-muted">
+                  I am Shah Hussain, a freelance web developer in Lahore. I design and build fast, modern websites and web apps.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href="#work" className="btn btn-lime">See my work</a>
+                  <a href="#contact" className="btn btn-line">Start a project</a>
+                </div>
               </div>
             </div>
           </div>
-          <div className="mt-8 md:mt-10"><Ring ids={ringIds} /></div>
         </section>
 
         <section id="work" className="wrap py-20 md:py-28">
@@ -48,25 +52,28 @@ export default function Home() {
           </ul>
         </section>
 
-        <section id="services" className="bg-lime py-20 text-bg md:py-28">
-          <div className="wrap">
-            <h2 className="h2 max-w-3xl">Four ways I can help your business.</h2>
-            <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
-              {services.map((s) => (
-                <div key={s.title} className="border-t-2 border-bg pt-5">
-                  <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">{s.title}</h3>
-                  <p className="mt-3 max-w-prose text-lg">{s.text}</p>
+        <section id="services" className="wrap py-20 md:py-28">
+          <h2 className="h2 max-w-3xl">Four ways I can help your business.</h2>
+          <ul className="deck mt-12">
+            {services.map((s, i) => (
+              <li key={s.title} style={{ "--i": i } as React.CSSProperties}>
+                <div className={`deck-card ${i % 2 ? "bg-text" : "bg-lime"} text-bg`}>
+                  <div>
+                    <h3 className="text-[clamp(1.9rem,4vw,3.4rem)] font-semibold leading-none tracking-[-0.035em]">{s.title}</h3>
+                    <p className="mt-5 max-w-md text-lg">{s.text}</p>
+                  </div>
+                  <ServiceArt index={i} />
                 </div>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
           <h2 className="h2 lg:col-span-5">How a project runs.</h2>
           <ol className="lg:col-span-7">
             {steps.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-line py-6 first:pt-0">
+              <li key={s.title} className="rise grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-line py-6 first:pt-0">
                 <span className="font-display text-2xl text-lime">{i + 1}</span>
                 <div>
                   <h3 className="text-2xl font-semibold tracking-tight">{s.title}</h3>
@@ -80,7 +87,7 @@ export default function Home() {
         <section id="about" className="wrap py-20 md:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Image src="/portrait.jpg" alt="Shah Hussain at his desk, wearing glasses and a dark blazer" width={1000} height={914} sizes="(min-width: 1024px) 38vw, 92vw" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+              <Tilt className="rounded-2xl"><Image src="/portrait.jpg" alt="Shah Hussain at his desk, wearing glasses and a dark blazer" width={1000} height={914} sizes="(min-width: 1024px) 38vw, 92vw" className="aspect-[4/5] w-full rounded-2xl object-cover" /></Tilt>
             </div>
             <div className="lg:col-span-7">
               <h2 className="h2 fill">Development is more than just writing code.</h2>

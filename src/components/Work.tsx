@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { flushSync } from "react-dom";
+import Tilt from "@/components/Tilt";
 import { categories, projects, type Category } from "@/lib/data";
 
 type Filter = "All" | Category;
@@ -40,10 +41,10 @@ export default function Work() {
           return (
             <article key={p.id} id={p.id} style={{ viewTransitionName: `work-${p.id}` }} className={`${big ? "lg:col-span-3" : "lg:col-span-2"} ${tucked ? "max-md:hidden" : ""}`}>
               <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="tilt block">
-                <div className="shot">
+                <Tilt className="shot">
                   <Image src={`/work/${p.id}.webp`} alt="" width={1280} height={800}
                     sizes={big ? "(min-width: 768px) 46vw, 92vw" : "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw"} />
-                </div>
+                </Tilt>
               </a>
               <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <h3 className="text-2xl font-semibold tracking-tight">{p.title}</h3>

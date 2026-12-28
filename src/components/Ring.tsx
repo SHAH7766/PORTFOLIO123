@@ -19,12 +19,13 @@ export default function Ring({ ids }: { ids: string[] }) {
         stop = await mountRing(el, ids);
         if (cancelled) stop();
       } catch {
-        // No WebGL: the still picture stays in place.
+        // No WebGL: show the still picture and a hero of normal height.
+        el.dataset.flat = "";
       }
     };
     let timer = 0;
     const queue = () => {
-      timer = window.setTimeout(start, 1200);
+      timer = window.setTimeout(start, 500);
     };
     if (document.readyState === "complete") queue();
     else window.addEventListener("load", queue, { once: true });
@@ -38,9 +39,9 @@ export default function Ring({ ids }: { ids: string[] }) {
 
   return (
     <div ref={ref} className="ring" aria-hidden="true">
-      <picture>
+      <picture className="ring-still">
         <source media="(max-width: 767px)" srcSet="/ring/still-phone.webp" />
-        <img src="/ring/still.webp" alt="" fetchPriority="high" draggable={false} />
+        <img src="/ring/still.webp" alt="" loading="lazy" draggable={false} />
       </picture>
     </div>
   );
