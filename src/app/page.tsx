@@ -39,7 +39,7 @@ export default function Home() {
         <section id="work" className="wrap py-20 md:py-28">
           <h2 className="h2">All my work, in one place.</h2>
           <p className="mt-5 max-w-2xl text-lg text-muted">
-            Websites, online shops, apps and AI tools. Those marked Concept are my own designs for a business, not commissioned work.
+            Websites, online shops, apps and AI tools. Those marked Concept are my own designs, not commissioned work. Some use made-up names.
           </p>
           <Work />
 
@@ -71,7 +71,7 @@ export default function Home() {
           </ul>
           <div className="mt-16 grid gap-6 md:grid-cols-2">
             {[
-              { href: "/salons", title: "Do you run a salon?", text: "See salon designs and how WhatsApp booking works.", img: "shafaq" },
+              { href: "/salons", title: "Do you run a salon?", text: "See salon designs and how WhatsApp booking works.", img: "zaribelle" },
               { href: "/clinics", title: "Do you run a dental clinic?", text: "See how patients can find you and ask for an appointment.", img: "momina" },
             ].map((x) => (
               <Link key={x.href} href={x.href} className="door group">

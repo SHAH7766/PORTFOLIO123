@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { flushSync } from "react-dom";
+import Frame from "@/components/Frame";
 import Tilt from "@/components/Tilt";
 import { categories, projects, type Category } from "@/lib/data";
 
@@ -37,25 +38,25 @@ export default function Work() {
           // Keep the page short on phones until asked for more.
           const tucked = i >= 6 && filter === "All" && !expanded;
           const big = p.featured && filter === "All";
-          const href = p.live ?? p.code!;
+          const href = p.live ?? p.code;
           return (
             <article key={p.id} id={p.id} style={{ viewTransitionName: `work-${p.id}` }} className={`${big ? "lg:col-span-3" : "lg:col-span-2"} ${tucked ? "max-md:hidden" : ""}`}>
-              <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="tilt block">
+              <Frame href={href}>
                 <Tilt className="shot">
                   <Image src={`/work/${p.id}.webp`} alt="" width={1280} height={800}
                     sizes={big ? "(min-width: 768px) 46vw, 92vw" : "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw"} />
                 </Tilt>
-              </a>
+              </Frame>
               <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <h3 className="text-2xl font-semibold tracking-tight">{p.title}</h3>
                 {p.concept && <span className="rounded-full border border-line px-3 py-0.5 text-sm text-muted">Concept</span>}
               </div>
               <p className="mt-2 max-w-prose text-muted">{p.text}</p>
               <p className="mt-3 text-sm text-muted">{p.tech.join(", ")}</p>
-              <div className="mt-3 flex gap-6">
+              {href && <div className="mt-3 flex gap-6">
                 {p.live && <a className="link py-2" href={p.live} target="_blank" rel="noopener noreferrer">View site<span className="sr-only">: {p.title}</span></a>}
                 {p.code && <a className="link py-2" href={p.code} target="_blank" rel="noopener noreferrer">Code<span className="sr-only">: {p.title}</span></a>}
-              </div>
+              </div>}
             </article>
           );
         })}

@@ -7,7 +7,7 @@ function Layers() {
     <div className="layers">
       <div className="wire"><i /><i /><i /><i /></div>
       <div className="blocks"><i /><i /><i /></div>
-      <div>{shot("ayesha")}</div>
+      <div>{shot("navelle")}</div>
     </div>
   );
 }
@@ -15,7 +15,7 @@ function Layers() {
 function Prism() {
   return (
     <div className="prism">
-      {["momina", "shafaq", "storynex", "aqsa"].map((id) => <div key={id}>{shot(id)}</div>)}
+      {["momina", "zaribelle", "storynex", "ivorelle"].map((id) => <div key={id}>{shot(id)}</div>)}
     </div>
   );
 }

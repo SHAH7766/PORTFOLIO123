@@ -28,7 +28,7 @@ export type Project = {
   tech: string[];
   live?: string;
   code?: string;
-  /** Design made for a named business. Remove once it is confirmed as client work. */
+  /** A design made for show, not commissioned work. */
   concept?: boolean;
   featured?: boolean;
 };
@@ -58,13 +58,11 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: "ayesha",
-    title: "Ayesha's Salon",
+    id: "navelle",
+    title: "Navelle Salon",
     category: "Business websites",
-    text: "A website for a women's beauty salon in Garden Town, Lahore, with bridal packages, a gallery and WhatsApp booking.",
+    text: "A website for a women's beauty salon in Lahore, with bridal packages, a gallery and WhatsApp booking.",
     tech: ["Next.js", "TypeScript"],
-    live: "https://ayeshasaloon.vercel.app",
-    code: gh("Ayesha-Saloon"),
     concept: true,
   },
   {
@@ -86,13 +84,11 @@ export const projects: Project[] = [
     code: gh("Hospital_Management_System_RAG-based"),
   },
   {
-    id: "shafaq",
-    title: "Shafaq's Bridal Salon",
+    id: "zaribelle",
+    title: "Zaribelle Bridal Salon",
     category: "Business websites",
-    text: "A bridal salon website for DHA Lahore, in English and Urdu, with packages, a gallery and WhatsApp booking.",
+    text: "A bridal salon website for Lahore, in English and Urdu, with packages, a gallery and WhatsApp booking.",
     tech: ["React", "Vite", "Tailwind CSS"],
-    live: "https://shafaqbeautysaloon.vercel.app",
-    code: gh("Shafaq-beauty-saloon"),
     concept: true,
   },
   {
@@ -115,13 +111,11 @@ export const projects: Project[] = [
     code: gh("AI_Document_PDF_Summarizer"),
   },
   {
-    id: "aqsa",
-    title: "Aqsa's Salon",
+    id: "ivorelle",
+    title: "Ivorelle",
     category: "Business websites",
     text: "A beauty salon website in warm ivory and espresso, with a filterable service menu, a photo gallery and appointment requests.",
     tech: ["React", "TypeScript", "Tailwind CSS"],
-    live: "https://aqsasaloon.vercel.app",
-    code: gh("Aqsa-Saloon"),
     concept: true,
   },
   {

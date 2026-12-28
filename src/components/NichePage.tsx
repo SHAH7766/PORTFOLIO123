@@ -2,6 +2,7 @@ import Image from "next/image";
 import BookingDemo from "@/components/BookingDemo";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
+import Frame from "@/components/Frame";
 import Nav from "@/components/Nav";
 import Tilt from "@/components/Tilt";
 import { projects, site, whatsappLink } from "@/lib/data";
@@ -54,14 +55,14 @@ export default function NichePage({ niche }: { niche: Niche }) {
           <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
             {examples.map((p, i) => (
               <article key={p.id} className={i === 0 && examples.length > 2 ? "md:col-span-2" : ""}>
-                <a href={p.live ?? p.code} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="tilt block">
+                <Frame href={p.live ?? p.code}>
                   <Tilt className="shot"><Image src={`/work/${p.id}.webp`} alt="" width={1280} height={800} sizes="(min-width: 768px) 80vw, 92vw" /></Tilt>
-                </a>
+                </Frame>
                 <h3 className="mt-5 text-2xl font-semibold tracking-tight">{p.title}</h3>
                 <p className="mt-2 max-w-prose text-muted">{p.text}</p>
-                <a className="link mt-2 inline-block py-2" href={p.live ?? p.code} target="_blank" rel="noopener noreferrer">
+                {(p.live ?? p.code) && <a className="link mt-2 inline-block py-2" href={p.live ?? p.code} target="_blank" rel="noopener noreferrer">
                   {p.live ? "Open the site" : "See the code"}<span className="sr-only">: {p.title}</span>
-                </a>
+                </a>}
               </article>
             ))}
           </div>
