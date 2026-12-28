@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import Ring from "@/components/Ring";
 import ServiceArt from "@/components/ServiceArt";
@@ -67,6 +69,20 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <div className="mt-16 grid gap-6 md:grid-cols-2">
+            {[
+              { href: "/salons", title: "Do you run a salon?", text: "See salon designs and how WhatsApp booking works.", img: "shafaq" },
+              { href: "/clinics", title: "Do you run a dental clinic?", text: "See how patients can find you and ask for an appointment.", img: "momina" },
+            ].map((x) => (
+              <Link key={x.href} href={x.href} className="door group">
+                <span className="door-copy">
+                  <span className="font-display text-[clamp(1.6rem,2.6vw,2.3rem)] font-semibold leading-tight tracking-tight">{x.title}</span>
+                  <span className="mt-2 block text-lg text-muted">{x.text}</span>
+                </span>
+                <Image src={`/phone/${x.img}.webp`} alt="" width={468} height={1980} sizes="12rem" className="door-phone" />
+              </Link>
+            ))}
+          </div>
         </section>
 
         <section className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
@@ -146,12 +162,7 @@ export default function Home() {
           <div className="lg:col-span-7"><ContactForm /></div>
         </section>
       </main>
-      <footer className="border-t border-line">
-        <div className="wrap flex flex-wrap justify-between gap-4 py-8 text-muted">
-          <p>© 2026 {site.name}. Lahore, Pakistan.</p>
-          <a href="#main" className="link py-1">Back to top</a>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

@@ -43,6 +43,11 @@ button:not(:disabled) { cursor: pointer; }
 .btn-line { border: 1px solid #4a5650; }
 .btn-line:hover { border-color: var(--color-lime); color: var(--color-lime); }
 
+.btn-dark { background: var(--color-bg); color: var(--color-text); }
+.btn-dark:hover { background: #2b3430; }
+.btn-dark-line { border: 1px solid var(--color-bg); }
+.btn-dark-line:hover { background: var(--color-bg); color: var(--color-text); }
+
 .link { text-decoration: underline; text-decoration-color: var(--color-lime); text-underline-offset: 0.35em; text-decoration-thickness: 1px; transition: color 0.2s; }
 .link:hover { color: var(--color-lime); }
 
@@ -108,7 +113,45 @@ button:not(:disabled) { cursor: pointer; }
 .screen { height: 100%; border-radius: 1.5rem; overflow: hidden; }
 .screen img { border-radius: 0; }
 
+/* Salon and clinic pages: a fan of phones showing real sites */
+.fan { --fw: clamp(9.5rem, 17vw, 15.5rem); position: relative; height: calc(var(--fw) * 2.45); perspective: 1500px; transform-style: preserve-3d; }
+.fan .phone { position: absolute; left: 50%; top: 50%; width: var(--fw); height: calc(var(--fw) * 2.02); max-height: none; margin: calc(var(--fw) * -1.01) 0 0 calc(var(--fw) / -2);
+  --pose: translateX(calc(var(--k) * 74%)) translateZ(calc(var(--k) * var(--k) * -9rem)) rotateY(calc(var(--k) * -24deg)) rotateZ(calc(var(--k) * 5deg)); transform: var(--pose); z-index: calc(3 - var(--k) * var(--k)); }
+.fan-one { --fw: clamp(9.5rem, 15vw, 14rem); }
+.fan-one .phone { --pose: translateX(-66%) translateZ(4rem) rotateY(16deg) rotateZ(-3deg); }
+.slab { position: absolute; top: 14%; left: 14%; width: 100%; border-radius: 1rem; overflow: hidden; border: 0.5rem solid var(--color-bg); transform: rotateY(-26deg) rotateX(7deg) rotateZ(2deg); box-shadow: 2rem 3rem 5rem rgb(8 10 10 / 0.35); }
+
+.chat-scene { perspective: 1200px; display: grid; place-items: center; }
+.chat { width: min(100%, 25rem); border-radius: 1.6rem; overflow: hidden; background: #e9e4da; color: var(--color-bg); transform: rotateY(-16deg) rotateX(7deg); box-shadow: 1.5rem 2.5rem 4rem rgb(0 0 0 / 0.5); transition: transform 0.8s var(--ease-out-soft); }
+.chat-scene:hover .chat { transform: none; }
+.chat-top { background: #0b5c4b; color: #fff; padding: 1.1rem 1.4rem; font-weight: 600; }
+.chat-body { display: grid; align-content: start; gap: 0.9rem; min-height: 17rem; padding: 1.5rem 1.2rem; }
+.bubble { max-width: 85%; border-radius: 1rem; padding: 0.8rem 1rem; }
+.bubble-out { justify-self: end; background: #d4f8c4; border-top-right-radius: 0.2rem; }
+.bubble-in { justify-self: start; background: #fff; border-top-left-radius: 0.2rem; }
+
+.faq summary { list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 0.7rem; height: 0.7rem; border: solid var(--color-lime); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.3s; }
+.faq[open] summary::after { transform: rotate(225deg); }
+
+.door { position: relative; display: block; min-height: 19rem; overflow: clip; border-radius: 1.75rem; border: 1px solid var(--color-line); background: var(--color-surface); padding: clamp(1.5rem, 3vw, 2.5rem); perspective: 1000px; transition: border-color 0.3s; }
+.door:hover { border-color: var(--color-lime); }
+.door-copy { position: relative; display: block; width: 58%; }
+.door-phone { position: absolute; right: 7%; top: 2.5rem; width: clamp(6.5rem, 30%, 11rem); height: auto; border-radius: 1.1rem; border: 0.4rem solid var(--color-bg); transform: rotateY(-24deg) rotateX(8deg) rotateZ(5deg); transition: transform 0.9s var(--ease-out-soft); }
+.door:hover .door-phone { transform: translateY(-1.5rem); }
+
 @media (prefers-reduced-motion: no-preference) {
+  .fan .phone { animation: fan-in 1.3s var(--ease-out-soft) backwards, bob 6s ease-in-out calc(1.3s + var(--k) * 0.5s) infinite alternate; animation-delay: calc((var(--k) + 1) * 0.12s), 1.3s; }
+  .slab { animation: slab-in 1.3s var(--ease-out-soft) backwards; }
+  .fan .screen img { animation-duration: 16s; }
+  @keyframes fan-in { from { transform: translateY(60%) rotateX(-55deg) scale(0.7); } }
+  @keyframes bob { from { transform: var(--pose); } to { transform: var(--pose) translateY(-1.1rem) rotateY(7deg); } }
+  @keyframes slab-in { from { transform: translateX(45%) rotateY(-75deg); } }
+  .bubble { animation: pop 0.5s var(--ease-out-soft) backwards; }
+  .bubble-in { animation-delay: 0.55s; }
+  @keyframes pop { from { opacity: 0; transform: translateY(1rem) scale(0.9); } }
+
   .hero-copy h1, .hero-copy p, .hero-copy .btn { animation: arrive 1s var(--ease-out-soft) backwards; }
   .hero-copy p { animation-delay: 0.12s; } .hero-copy .btn { animation-delay: 0.22s; }
   @keyframes arrive { from { transform: perspective(900px) translateY(2.5rem) rotateX(-28deg); } }

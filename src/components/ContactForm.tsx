@@ -3,7 +3,9 @@
 import { useRef, useState } from "react";
 import { services, whatsappLink } from "@/lib/data";
 
-export default function ContactForm() {
+const defaultGreeting = "Hi Shah, I would like to talk about a website.";
+
+export default function ContactForm({ greeting = defaultGreeting, service = services[0].title }: { greeting?: string; service?: string }) {
   const form = useRef<HTMLFormElement>(null);
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
@@ -31,7 +33,7 @@ export default function ContactForm() {
     if (!form.current) return;
     const d = new FormData(form.current);
     const text = [
-      "Hi Shah, I would like to talk about a website.",
+      greeting,
       d.get("name") && `Name: ${d.get("name")}`,
       d.get("company") && `Business: ${d.get("company")}`,
       `Service: ${d.get("service")}`,
@@ -56,7 +58,7 @@ export default function ContactForm() {
       <label className="grid content-start gap-2">Business name (optional)<input className="field" name="company" maxLength={150} autoComplete="organization" /></label>
       <label className="grid content-start gap-2">Budget (optional)<input className="field" name="budget" maxLength={100} /></label>
       <label className="grid gap-2 sm:col-span-2">What do you need?
-        <select className="field" name="service" defaultValue={services[0].title}>
+        <select className="field" name="service" defaultValue={service}>
           {services.map((s) => <option key={s.title}>{s.title}</option>)}
           <option>Something else</option>
         </select>
